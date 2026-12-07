@@ -43,7 +43,7 @@
       min-height: 100vh;
     }
 
-    /* Header */
+    /* Header pulito senza contatore */
     header {
       position: sticky;
       top: 0;
@@ -51,8 +51,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px 20px;
+      gap: 10px;
+      padding: 12px 16px;
       background: rgba(15, 17, 21, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -62,9 +62,10 @@
       text-decoration: none;
       color: var(--text);
       font-family: var(--font-serif);
-      font-size: 1.25rem;
+      font-size: 1.1rem;
       letter-spacing: 0.02em;
       line-height: 1.1;
+      white-space: nowrap;
     }
 
     .brand-link em {
@@ -75,53 +76,27 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      flex-wrap: wrap;
-    }
-
-    .header-right a,
-    .header-right button {
-      background: none;
-      border: none;
-      color: inherit;
-      font: inherit;
-      letter-spacing: inherit;
-      text-transform: inherit;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .header-right a:hover,
-    .header-right button:hover {
-      color: var(--text);
+      gap: 10px;
     }
 
     .btn-private-compact {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       padding: 6px 10px !important;
-      font-size: 0.64rem !important;
-      letter-spacing: 0.1em !important;
+      font-size: 0.6rem !important;
+      letter-spacing: 0.08em !important;
       border: 1px solid var(--border-strong) !important;
-      background: rgba(28, 32, 41, 0.9) !important;
+      background: rgba(28, 32, 41, 0.95) !important;
       color: var(--gold-accent) !important;
       font-weight: 600;
       border-radius: 4px;
+      white-space: nowrap;
+      text-transform: uppercase;
+      cursor: pointer;
     }
 
-    .btn-private-compact:hover {
-      background: var(--gold-accent) !important;
-      color: #0f1115 !important;
-      border-color: var(--gold-accent) !important;
-    }
-
-    /* Hero */
+    /* Hero con sfondo visibile e sfumato */
     .hero-wrapper {
       position: relative;
       overflow: hidden;
@@ -135,21 +110,17 @@
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      opacity: 1;
       z-index: 0;
     }
 
     .hero-bg-gold-fade {
       position: absolute;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 100%;
+      inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(11, 13, 17, 0.92) 0%,
-        rgba(11, 13, 17, 0.75) 60%,
-        rgba(11, 13, 17, 0.4) 100%
+        rgba(11, 13, 17, 0.9) 0%,
+        rgba(11, 13, 17, 0.78) 55%,
+        rgba(11, 13, 17, 0.88) 100%
       );
       z-index: 1;
       pointer-events: none;
@@ -160,30 +131,29 @@
       z-index: 2;
       max-width: 1280px;
       margin: 0 auto;
-      padding: 48px 20px 56px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 30px;
-      align-items: start;
+      padding: 36px 16px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
     }
 
     .kicker-line {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 600;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--gold-accent);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .hero h1 {
       font-family: var(--font-serif);
       font-weight: 400;
-      font-size: clamp(2.4rem, 8vw, 4.2rem);
-      line-height: 1.05;
-      margin-bottom: 16px;
+      font-size: 2.2rem;
+      line-height: 1.08;
+      margin-bottom: 14px;
       color: var(--text);
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
     }
 
     .hero h1 em {
@@ -192,19 +162,17 @@
     }
 
     .hero-desc {
-      max-width: 100%;
       color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 24px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
     .cta-row {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 30px;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
     }
 
     .btn-outline {
@@ -214,7 +182,7 @@
       gap: 8px;
       padding: 12px 20px;
       border: 1px solid var(--border-strong);
-      background: rgba(28, 32, 41, 0.9);
+      background: rgba(28, 32, 41, 0.92);
       color: var(--text);
       text-decoration: none;
       font-size: 0.7rem;
@@ -222,7 +190,6 @@
       text-transform: uppercase;
       cursor: pointer;
       font-family: var(--font-sans);
-      transition: all 0.22s ease;
       width: 100%;
       text-align: center;
     }
@@ -230,37 +197,35 @@
     .hero-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 8px;
       border-top: 1px solid var(--border);
-      padding-top: 20px;
-      align-items: flex-start;
+      padding-top: 16px;
     }
 
     .stat-num {
       font-family: var(--font-serif);
-      font-size: 1.7rem;
+      font-size: 1.5rem;
       line-height: 1;
       color: var(--text);
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
     }
 
     .stat-num.accent {
       color: var(--gold-accent);
       font-style: italic;
-      font-size: 1.2rem;
-      padding-top: 4px;
+      font-size: 1.1rem;
+      padding-top: 2px;
     }
 
     .stat-label {
-      font-size: 0.6rem;
-      letter-spacing: 0.14em;
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
       margin-top: 4px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
     }
 
-    /* Archivio */
+    /* Archivio e Filtri */
     .archive-wrapper {
       background: linear-gradient(180deg, #12151c 0%, #0b0d11 100%);
     }
@@ -268,25 +233,24 @@
     .archive-section {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 40px 20px;
+      padding: 32px 16px;
     }
 
     .archive-header {
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .archive-title-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .archive-header h2 {
       font-family: var(--font-serif);
       font-weight: 400;
-      font-size: clamp(2rem, 7vw, 2.8rem);
+      font-size: 1.9rem;
       line-height: 1.1;
       color: var(--text);
     }
@@ -294,7 +258,7 @@
     .count-right {
       display: inline-flex;
       align-items: baseline;
-      gap: 6px;
+      gap: 4px;
       font-family: var(--font-serif);
       font-style: italic;
       line-height: 1;
@@ -302,12 +266,12 @@
     }
 
     .count-number {
-      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      font-size: 1.8rem;
       font-weight: 400;
     }
 
     .count-word {
-      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-size: 1.1rem;
       font-weight: 400;
       color: var(--gold-dark);
     }
@@ -315,35 +279,33 @@
     .archive-controls {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 24px;
+      gap: 10px;
+      margin-bottom: 20px;
     }
 
+    /* Filtri in linea senza scroll orizzontale */
     .category-filter-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-    .category-filter-bar::-webkit-scrollbar {
-      display: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      width: 100%;
     }
 
     .filter-chip-btn {
-      padding: 10px 14px;
+      padding: 8px 4px;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       color: var(--muted);
       font-family: var(--font-sans);
-      font-size: 0.68rem;
+      font-size: 0.56rem;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
+      text-align: center;
       white-space: nowrap;
-      flex-shrink: 0;
-      transition: all 0.2s ease;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .filter-chip-btn.active {
@@ -359,10 +321,9 @@
       color: var(--text);
       padding: 12px 14px;
       font-family: var(--font-sans);
-      font-size: 16px; /* Evita zoom automatico su iOS */
+      font-size: 16px;
       outline: none;
       border-radius: 0;
-      appearance: none;
     }
 
     .input-dark:focus {
@@ -375,23 +336,22 @@
     }
 
     .subsection-block {
-      margin-bottom: 36px;
+      margin-bottom: 30px;
     }
 
     .subsection-header {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 8px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
+      margin-bottom: 16px;
     }
 
     .subsection-title {
       font-family: var(--font-serif);
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       font-weight: 400;
       color: var(--text);
     }
@@ -402,17 +362,18 @@
     }
 
     .subsection-count {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
     }
 
+    /* Griglia card a 2 colonne */
     .grid-jerseys {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 10px;
     }
 
     .jersey-card {
@@ -447,46 +408,47 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 10px;
+      padding: 8px;
       text-align: center;
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
+      font-size: 0.6rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--muted);
-      background: linear-gradient(135deg, #1b1f28 0%, #12151b 100%);
+      background: #151921;
     }
 
+    /* Scritta pezzo rimpicciolita sopra la foto */
     .type-pill {
       position: absolute;
-      top: 6px;
-      left: 6px;
+      top: 4px;
+      left: 4px;
       background: rgba(15, 17, 21, 0.9);
       color: var(--gold-accent);
       border: 1px solid var(--border-strong);
-      font-size: 0.55rem;
+      font-size: 0.45rem;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 2px 6px;
+      padding: 1px 4px;
       z-index: 2;
     }
 
     .photo-badge {
       position: absolute;
-      right: 6px;
-      bottom: 6px;
-      background: rgba(15, 17, 21, 0.88);
+      right: 4px;
+      bottom: 4px;
+      background: rgba(15, 17, 21, 0.9);
       color: var(--text);
       border: 1px solid var(--border);
-      font-size: 0.6rem;
-      letter-spacing: 0.1em;
+      font-size: 0.5rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 3px 6px;
+      padding: 2px 4px;
       z-index: 2;
     }
 
     .jersey-info {
-      padding: 12px;
+      padding: 10px;
       flex-grow: 1;
       display: flex;
       flex-direction: column;
@@ -495,36 +457,36 @@
 
     .jersey-name {
       font-family: var(--font-serif);
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       line-height: 1.15;
       color: var(--text);
     }
 
     .jersey-season {
       color: var(--muted);
-      font-size: 0.78rem;
-      margin-top: 3px;
+      font-size: 0.72rem;
+      margin-top: 2px;
     }
 
     /* Curator box */
     .curator-box {
       max-width: 1240px;
-      margin: 0 auto 40px;
-      padding: 0 20px;
+      margin: 0 auto 32px;
+      padding: 0 16px;
     }
 
     .curator-inner {
       border: 1px solid var(--border-strong);
       background: var(--bg-elevated);
-      padding: 24px 20px;
+      padding: 20px 16px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .curator-kicker {
-      font-size: 0.65rem;
-      letter-spacing: 0.16em;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--muted);
       margin-bottom: 4px;
@@ -533,7 +495,7 @@
     .curator-inner h3 {
       font-family: var(--font-serif);
       font-weight: 400;
-      font-size: 1.65rem;
+      font-size: 1.5rem;
       color: var(--text);
     }
 
@@ -545,7 +507,7 @@
     .curator-actions {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .btn-gold {
@@ -566,14 +528,14 @@
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 28px 20px;
+      padding: 24px 16px;
       max-width: 1240px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
       color: var(--muted);
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
     }
@@ -582,8 +544,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 6, 8, 0.82);
-      backdrop-filter: blur(6px);
+      background: rgba(5, 6, 8, 0.85);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -598,36 +560,31 @@
     .modal {
       position: relative;
       width: 100%;
-      max-height: 92vh;
+      max-height: 90vh;
       overflow-y: auto;
       background: var(--bg-elevated);
       color: var(--text);
       border-top: 1px solid var(--border-strong);
-      padding: 24px 20px 34px;
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.7);
-      border-top-left-radius: 16px;
-      border-top-right-radius: 16px;
-    }
-
-    .modal-wide {
-      max-width: 100%;
+      padding: 22px 16px 32px;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
     }
 
     .modal-close {
       position: absolute;
-      top: 16px;
-      right: 16px;
+      top: 14px;
+      right: 14px;
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       cursor: pointer;
       padding: 4px;
     }
 
     .modal-kicker {
-      font-size: 0.65rem;
-      letter-spacing: 0.18em;
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--gold-accent);
       font-weight: 600;
@@ -637,8 +594,8 @@
     .modal h3 {
       font-family: var(--font-serif);
       font-weight: 400;
-      font-size: 1.7rem;
-      margin-bottom: 16px;
+      font-size: 1.5rem;
+      margin-bottom: 14px;
       color: var(--text);
     }
 
@@ -652,23 +609,21 @@
       gap: 6px;
       overflow-x: auto;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 18px;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
       scrollbar-width: none;
     }
-    .admin-tabs::-webkit-scrollbar {
-      display: none;
-    }
+    .admin-tabs::-webkit-scrollbar { display: none; }
 
     .admin-tab-btn {
-      padding: 8px 12px;
+      padding: 8px 10px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--muted);
       font-family: var(--font-sans);
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       cursor: pointer;
       white-space: nowrap;
@@ -681,19 +636,14 @@
       border-color: var(--gold-accent);
     }
 
-    .admin-panel {
-      display: none;
-    }
-
-    .admin-panel.active {
-      display: block;
-    }
+    .admin-panel { display: none; }
+    .admin-panel.active { display: block; }
 
     .manage-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 300px;
+      max-height: 260px;
       overflow-y: auto;
     }
 
@@ -701,8 +651,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px;
+      gap: 8px;
+      padding: 8px 10px;
       background: var(--bg-card);
       border: 1px solid var(--border);
     }
@@ -710,13 +660,13 @@
     .manage-item-info {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
     }
 
     .manage-item-thumb {
-      width: 48px;
-      height: 38px;
+      width: 42px;
+      height: 34px;
       object-fit: cover;
       border: 1px solid var(--border);
       background: #12151b;
@@ -725,8 +675,8 @@
 
     .manage-item-title {
       font-family: var(--font-serif);
-      font-size: 1.05rem;
-      line-height: 1.15;
+      font-size: 0.98rem;
+      line-height: 1.1;
       color: var(--text);
       white-space: nowrap;
       overflow: hidden;
@@ -734,18 +684,18 @@
     }
 
     .manage-item-sub {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       color: var(--muted);
     }
 
     .btn-delete-item {
-      padding: 6px 10px;
-      background: rgba(185, 45, 35, 0.14);
+      padding: 6px 8px;
+      background: rgba(185, 45, 35, 0.15);
       border: 1px solid rgba(240, 95, 82, 0.45);
       color: #ff8a80;
-      font-size: 0.62rem;
+      font-size: 0.58rem;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
       flex-shrink: 0;
@@ -754,16 +704,16 @@
     .hero-panel-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      padding: 14px;
+      padding: 12px;
     }
 
     .hero-panel-preview-box {
       width: 100%;
-      height: 160px;
+      height: 140px;
       border: 1px solid var(--border);
       background: #12151b;
       overflow: hidden;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -778,34 +728,34 @@
 
     .form-error {
       color: #ff8a80;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       margin-top: 4px;
       min-height: 16px;
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .form-group label {
       display: block;
-      font-size: 0.65rem;
-      letter-spacing: 0.14em;
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .upload-box {
       display: block;
       border: 1px dashed var(--border-strong);
       background: var(--bg-card);
-      padding: 14px;
+      padding: 12px;
       text-align: center;
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       cursor: pointer;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .url-row {
@@ -814,12 +764,12 @@
     }
 
     .btn-add-url {
-      padding: 0 12px;
+      padding: 0 10px;
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
       color: var(--text);
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       font-weight: 600;
       cursor: pointer;
@@ -828,15 +778,15 @@
 
     .photo-preview-grid {
       display: flex;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 6px;
+      margin-top: 8px;
       overflow-x: auto;
       padding-bottom: 4px;
     }
 
     .photo-preview-item {
       position: relative;
-      flex: 0 0 70px;
+      flex: 0 0 60px;
       aspect-ratio: 1 / 1;
       border: 1px solid var(--border-strong);
       background: var(--bg-card);
@@ -854,12 +804,12 @@
       position: absolute;
       top: 2px;
       right: 2px;
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border: none;
       background: rgba(15, 17, 21, 0.9);
       color: var(--text);
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       line-height: 1;
       cursor: pointer;
     }
@@ -870,7 +820,7 @@
       border: 1px solid var(--border);
       background: #12151b;
       overflow: hidden;
-      min-height: 220px;
+      min-height: 200px;
     }
 
     .detail-carousel {
@@ -880,9 +830,7 @@
       scroll-behavior: smooth;
       scrollbar-width: none;
     }
-    .detail-carousel::-webkit-scrollbar {
-      display: none;
-    }
+    .detail-carousel::-webkit-scrollbar { display: none; }
 
     .detail-slide {
       flex: 0 0 100%;
@@ -891,25 +839,25 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 220px;
+      min-height: 200px;
     }
 
     .detail-img {
       width: 100%;
-      max-height: 320px;
+      max-height: 280px;
       object-fit: cover;
       display: block;
     }
 
     .detail-counter-badge {
       position: absolute;
-      top: 8px;
-      right: 8px;
+      top: 6px;
+      right: 6px;
       z-index: 3;
-      padding: 2px 6px;
-      font-size: 0.65rem;
+      padding: 2px 5px;
+      font-size: 0.6rem;
       font-weight: 600;
-      background: rgba(15, 17, 21, 0.88);
+      background: rgba(15, 17, 21, 0.9);
       color: var(--text);
       border: 1px solid var(--border-strong);
       pointer-events: none;
@@ -920,43 +868,34 @@
       top: 50%;
       transform: translateY(-50%);
       z-index: 3;
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       border: 1px solid var(--border-strong);
       background: rgba(15, 17, 21, 0.85);
       color: var(--text);
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       display: none;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
-
-    .carousel-arrow.visible {
-      display: inline-flex;
-    }
-
-    .carousel-arrow.prev {
-      left: 8px;
-    }
-
-    .carousel-arrow.next {
-      right: 8px;
-    }
+    .carousel-arrow.visible { display: inline-flex; }
+    .carousel-arrow.prev { left: 6px; }
+    .carousel-arrow.next { right: 6px; }
 
     .detail-thumbs {
       display: flex;
       justify-content: center;
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       overflow-x: auto;
       padding: 2px 0;
     }
 
     .detail-thumb-btn {
-      flex: 0 0 54px;
-      width: 54px;
-      height: 40px;
+      flex: 0 0 48px;
+      width: 48px;
+      height: 36px;
       border: 1px solid var(--border);
       padding: 0;
       background: none;
@@ -964,92 +903,48 @@
       cursor: pointer;
       opacity: 0.6;
     }
-
-    .detail-thumb-btn.active {
-      opacity: 1;
-      border-color: var(--gold-accent);
-    }
-
-    .detail-thumb-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .detail-thumb-btn.active { opacity: 1; border-color: var(--gold-accent); }
+    .detail-thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .detail-meta-list {
       color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.6;
+      font-size: 0.84rem;
+      line-height: 1.5;
     }
 
-    /* Desktop layout adjustments */
+    /* Desktop adjustments */
     @media (min-width: 768px) {
-      header {
-        padding: 16px 40px;
-      }
-      .brand-link {
-        font-size: 1.5rem;
-      }
+      header { padding: 16px 40px; }
+      .brand-link { font-size: 1.4rem; }
       .hero {
+        padding: 68px 40px 76px;
+        display: grid;
         grid-template-columns: 1.1fr 0.9fr;
-        padding: 78px 40px 84px;
+        gap: 36px;
+        align-items: end;
       }
-      .btn-outline {
-        width: auto;
-      }
-      .hero-stats {
-        display: flex;
-        gap: 40px;
-      }
-      .stat-num {
-        font-size: 2.1rem;
-      }
-      .stat-num.accent {
-        font-size: 2.1rem;
-        padding-top: 0;
-      }
-      .stat-label {
-        font-size: 0.68rem;
-      }
-      .archive-section, .curator-box, footer {
-        padding-left: 40px;
-        padding-right: 40px;
-      }
-      .grid-jerseys {
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-        gap: 24px;
-      }
+      .hero h1 { font-size: 4rem; }
+      .cta-row { flex-direction: row; }
+      .btn-outline { width: auto; }
+      .hero-stats { display: flex; gap: 36px; }
+      .stat-num { font-size: 2rem; }
+      .stat-num.accent { font-size: 2rem; padding-top: 0; }
+      .stat-label { font-size: 0.65rem; }
+      .archive-section, .curator-box, footer { padding-left: 40px; padding-right: 40px; }
+      .category-filter-bar { display: flex; width: auto; }
+      .filter-chip-btn { padding: 9px 16px; font-size: 0.7rem; white-space: nowrap; width: auto; }
+      .grid-jerseys { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
       .curator-inner {
         flex-direction: row;
         justify-content: space-between;
         align-items: center;
-        padding: 30px 36px;
+        padding: 28px 32px;
       }
-      .curator-actions {
-        flex-direction: row;
-      }
-      .btn-gold {
-        width: auto;
-      }
-      footer {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .modal-backdrop {
-        align-items: center;
-        padding: 20px;
-      }
-      .modal {
-        max-width: 540px;
-        border-radius: 0;
-        border-top: 1px solid var(--border-strong);
-        padding: 34px;
-      }
-      .modal-wide {
-        max-width: 720px;
-      }
+      .curator-actions { flex-direction: row; }
+      .btn-gold { width: auto; }
+      footer { flex-direction: row; justify-content: space-between; align-items: center; }
+      .modal-backdrop { align-items: center; padding: 20px; }
+      .modal { max-width: 540px; border-radius: 0; border-top: 1px solid var(--border-strong); padding: 32px; }
     }
   </style>
 </head>
@@ -1058,9 +953,7 @@
   <header>
     <a href="#" class="brand-link">Collezione di <em>Gatti Cristian</em></a>
     <div class="header-right">
-      <span id="headerCount">5 MAGLIE · 0 PANTALONCINI</span>
-      <a href="#archivio" onclick="setCategoryFilter('all')">Collezione</a>
-      <button type="button" id="openLoginBtn" class="btn-private-compact" title="Accesso privato">
+      <button type="button" id="openLoginBtn" class="btn-private-compact">
         <span id="navPrivateLabel">Area Riservata</span>
       </button>
     </div>
@@ -1112,12 +1005,12 @@
       </div>
 
       <div class="archive-controls">
-        <div class="category-filter-bar" role="tablist" aria-label="Filtra collezione">
-          <button type="button" class="filter-chip-btn active" data-filter="all" onclick="setCategoryFilter('all')">Tutta la collezione</button>
+        <div class="category-filter-bar" role="tablist">
+          <button type="button" class="filter-chip-btn active" data-filter="all" onclick="setCategoryFilter('all')">Tutta</button>
           <button type="button" class="filter-chip-btn" data-filter="maglie" onclick="setCategoryFilter('maglie')">Maglie</button>
           <button type="button" class="filter-chip-btn" data-filter="pantaloncini" onclick="setCategoryFilter('pantaloncini')">Pantaloncini</button>
         </div>
-        <input type="text" id="searchInput" class="input-dark" placeholder="Cerca squadra, stagione o campionato..." />
+        <input type="text" id="searchInput" class="input-dark" placeholder="Cerca squadra, stagione, campionato..." />
       </div>
 
       <div id="archiveContent"></div>
@@ -1139,9 +1032,8 @@
     <footer>
       <a href="#" class="brand-link">Collezione di <em>Gatti Cristian</em></a>
       <div class="header-right">
-        <a href="#archivio" onclick="setCategoryFilter('all')">Collezione</a>
-        <button type="button" id="footerPrivateBtn">Accesso privato</button>
-        <span>© 2026 Gatti Cristian</span>
+        <button type="button" id="footerPrivateBtn" class="btn-private-compact">Area Riservata</button>
+        <span>© 2026</span>
       </div>
     </footer>
   </div>
@@ -1158,22 +1050,22 @@
           <input type="password" id="loginPassword" class="input-dark" placeholder="••••••••" required />
           <div class="form-error" id="loginError"></div>
         </div>
-        <button type="submit" id="loginSubmitBtn" class="btn-gold" style="width: 100%; margin-top: 6px;">Sblocca accesso privato</button>
+        <button type="submit" class="btn-gold" style="width: 100%; margin-top: 6px;">Sblocca accesso</button>
       </form>
     </div>
   </div>
 
   <!-- Modal Gestione Archivio -->
   <div class="modal-backdrop" id="addModal">
-    <div class="modal modal-wide">
+    <div class="modal">
       <button type="button" class="modal-close" data-close="addModal">×</button>
       <p class="modal-kicker">Spazio Privato</p>
       <h3>Gestione <em>archivio</em></h3>
 
       <div class="admin-tabs" role="tablist">
-        <button type="button" class="admin-tab-btn active" data-admin-tab="addPanel">Crea / Aggiungi</button>
-        <button type="button" class="admin-tab-btn" data-admin-tab="deletePanel">Elimina pezzo</button>
-        <button type="button" class="admin-tab-btn" data-admin-tab="heroPanel">Foto principale</button>
+        <button type="button" class="admin-tab-btn active" data-admin-tab="addPanel">Aggiungi</button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="deletePanel">Elimina</button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="heroPanel">Copertina</button>
       </div>
 
       <div class="admin-panel active" id="addPanel">
@@ -1187,13 +1079,13 @@
           </div>
 
           <div class="form-group">
-            <label id="photoLabel">Foto maglia (massimo 4)</label>
+            <label id="photoLabel">Foto (massimo 4)</label>
             <label class="upload-box" for="fileInput">
-              <span id="fileLabel">Carica foto dal dispositivo (fino a 4 in totale)</span>
+              <span id="fileLabel">Carica foto dal dispositivo</span>
               <input type="file" id="fileInput" accept="image/*" multiple hidden />
             </label>
             <div class="url-row">
-              <input type="url" id="newImageUrl" class="input-dark" placeholder="Oppure incolla URL immagine..." />
+              <input type="url" id="newImageUrl" class="input-dark" placeholder="Oppure incolla URL..." />
               <button type="button" class="btn-add-url" id="addUrlPhotoBtn">+ Foto</button>
             </div>
             <div class="form-error" id="photoLimitError"></div>
@@ -1217,22 +1109,22 @@
       </div>
 
       <div class="admin-panel" id="deletePanel">
-        <p class="curator-kicker" style="margin-bottom: 12px;">Seleziona un pezzo da rimuovere</p>
+        <p class="curator-kicker" style="margin-bottom: 10px;">Seleziona un pezzo da rimuovere</p>
         <div class="manage-list" id="deleteJerseyList"></div>
       </div>
 
       <div class="admin-panel" id="heroPanel">
         <div class="hero-panel-card">
-          <p class="curator-kicker" style="margin-bottom: 10px;">Immagine iniziale fissa della pagina</p>
+          <p class="curator-kicker" style="margin-bottom: 8px;">Immagine iniziale fissa</p>
           <div class="hero-panel-preview-box" id="heroPanelPreviewBox">
-            <img id="heroPickerPreview" src="" alt="Anteprima foto principale" />
+            <img id="heroPickerPreview" src="" alt="" />
           </div>
-          <div class="cta-row" style="margin-bottom: 0; flex-direction: column;">
+          <div class="cta-row" style="margin-bottom: 0;">
             <label class="btn-outline" for="heroFileInput" style="width: 100%; text-align: center;">Scegli foto dal PC</label>
             <input type="file" id="heroFileInput" accept="image/*" hidden />
-            <button type="button" class="btn-add-url" id="resetHeroBtn" style="height: 41px; width: 100%;">Ripristina iniziale</button>
+            <button type="button" class="btn-add-url" id="resetHeroBtn" style="height: 40px; width: 100%;">Ripristina</button>
           </div>
-          <div class="form-error" id="heroUploadStatus" style="color: var(--muted); margin-top: 8px;"></div>
+          <div class="form-error" id="heroUploadStatus" style="color: var(--muted); margin-top: 6px;"></div>
         </div>
       </div>
     </div>
@@ -1246,8 +1138,8 @@
       <h3 id="detailTitle">Squadra</h3>
       <div class="detail-stage">
         <div class="detail-carousel" id="detailCarousel"></div>
-        <button type="button" class="carousel-arrow prev" id="prevSlideBtn" aria-label="Foto precedente">‹</button>
-        <button type="button" class="carousel-arrow next" id="nextSlideBtn" aria-label="Foto successiva">›</button>
+        <button type="button" class="carousel-arrow prev" id="prevSlideBtn">‹</button>
+        <button type="button" class="carousel-arrow next" id="nextSlideBtn">›</button>
         <span class="detail-counter-badge" id="detailPhotoCounter" style="display: none;"></span>
       </div>
       <div class="detail-thumbs" id="detailThumbs"></div>
@@ -1364,7 +1256,7 @@
 
       if (!response.ok) {
         const errData = await response.json().catch(() => ({}));
-        throw new Error(errData.error?.message || "Errore durante il caricamento su Cloudinary");
+        throw new Error(errData.error?.message || "Errore di caricamento");
       }
 
       const data = await response.json();
@@ -1375,13 +1267,11 @@
       const shirtsCount = jerseys.filter((j) => j.type !== "pantaloncini").length;
       const shortsCount = jerseys.filter((j) => j.type === "pantaloncini").length;
 
-      document.getElementById("headerCount").textContent = `${shirtsCount} MAGLIA · ${shortsCount} PANTALONCINI`;
       document.getElementById("heroShirtsCount").textContent = String(shirtsCount).padStart(3, "0");
       document.getElementById("heroShortsCount").textContent = String(shortsCount).padStart(3, "0");
 
       const heroBgEl = document.getElementById("heroBgPhoto");
       const miniPreview = document.getElementById("heroPickerPreview");
-      const previewBox = document.getElementById("heroPanelPreviewBox");
 
       if (fixedHeroImage) {
         const safeUrl = String(fixedHeroImage).replace(/"/g, "%22");
@@ -1389,10 +1279,6 @@
         if (miniPreview) {
           miniPreview.src = fixedHeroImage;
           miniPreview.style.display = "block";
-        }
-        if (previewBox) {
-          const emptyMsg = previewBox.querySelector(".empty-photo-placeholder");
-          if (emptyMsg) emptyMsg.remove();
         }
       } else {
         heroBgEl.style.backgroundImage = "none";
@@ -1408,15 +1294,15 @@
       if (!listEl) return;
 
       if (!jerseys.length) {
-        listEl.innerHTML = '<p style="color: var(--muted); font-size: 0.85rem;">Non ci sono pezzi nell\'archivio.</p>';
+        listEl.innerHTML = '<p style="color: var(--muted); font-size: 0.8rem;">Nessun pezzo presente.</p>';
         return;
       }
 
       listEl.innerHTML = jerseys.map((item) => {
-        const typeLabel = item.type === "pantaloncini" ? "Pantaloncini" : "Maglia";
+        const typeLabel = item.type === "pantaloncini" ? "Pant." : "Maglia";
         const thumb = item.images && item.images[0]
           ? `<img src="${escapeHtml(item.images[0])}" alt="" class="manage-item-thumb" />`
-          : `<div class="manage-item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:0.55rem;color:var(--muted);">No foto</div>`;
+          : `<div class="manage-item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:0.5rem;color:var(--muted);">No</div>`;
         return `
           <div class="manage-item">
             <div class="manage-item-info">
@@ -1508,7 +1394,7 @@
 
       const container = document.getElementById("archiveContent");
       if (visibleCount === 0) {
-        container.innerHTML = '<p style="color: var(--muted); font-size: 0.9rem;">Nessun elemento trovato.</p>';
+        container.innerHTML = '<p style="color: var(--muted); font-size: 0.85rem;">Nessun elemento trovato.</p>';
         return;
       }
 
@@ -1517,10 +1403,10 @@
         html += `
           <div class="subsection-block">
             <div class="subsection-header">
-              <h3 class="subsection-title">Sezione <em>Maglie</em></h3>
+              <h3 class="subsection-title">Maglie</h3>
               <span class="subsection-count">${shirtsList.length}</span>
             </div>
-            ${shirtsList.length ? `<div class="grid-jerseys">${shirtsList.map(renderCardHtml).join("")}</div>` : '<p style="color: var(--muted); font-size: 0.85rem;">Nessuna maglia.</p>'}
+            ${shirtsList.length ? `<div class="grid-jerseys">${shirtsList.map(renderCardHtml).join("")}</div>` : '<p style="color: var(--muted); font-size: 0.8rem;">Nessuna maglia.</p>'}
           </div>
         `;
       }
@@ -1529,10 +1415,10 @@
         html += `
           <div class="subsection-block">
             <div class="subsection-header">
-              <h3 class="subsection-title">Sezione <em>Pantaloncini</em></h3>
+              <h3 class="subsection-title">Pantaloncini</h3>
               <span class="subsection-count">${shortsList.length}</span>
             </div>
-            ${shortsList.length ? `<div class="grid-jerseys">${shortsList.map(renderCardHtml).join("")}</div>` : '<p style="color: var(--muted); font-size: 0.85rem;">Nessun pantaloncino.</p>'}
+            ${shortsList.length ? `<div class="grid-jerseys">${shortsList.map(renderCardHtml).join("")}</div>` : '<p style="color: var(--muted); font-size: 0.8rem;">Nessun pantaloncino.</p>'}
           </div>
         `;
       }
@@ -1553,15 +1439,15 @@
         headingEl.innerHTML = "Gestione <em>archivio</em>";
         btnEl.textContent = "Apri gestione";
         logoutBtn.style.display = "inline-flex";
-        navLabel.textContent = "Spazio privato";
-        footerBtn.textContent = "Spazio privato";
+        navLabel.textContent = "Gestione";
+        footerBtn.textContent = "Gestione";
       } else {
         statusEl.textContent = "Area riservata";
         headingEl.innerHTML = "Gestione <em>archivio</em>";
         btnEl.textContent = "Accesso privato";
         logoutBtn.style.display = "none";
         navLabel.textContent = "Area Riservata";
-        footerBtn.textContent = "Accesso privato";
+        footerBtn.textContent = "Area Riservata";
       }
     }
 
@@ -1572,7 +1458,7 @@
 
       if (draftPhotos.length > maxAllowed) {
         draftPhotos = draftPhotos.slice(0, maxAllowed);
-        errEl.textContent = `Limite massimo ${maxAllowed} foto per questa categoria.`;
+        errEl.textContent = `Limite massimo ${maxAllowed} foto.`;
       }
       renderDraftPhotos();
     }
@@ -1582,7 +1468,7 @@
       const maxAllowed = getMaxPhotosForType(selectedType);
       const grid = document.getElementById("photoPreviewGrid");
       const label = document.getElementById("fileLabel");
-      label.textContent = `Foto selezionate: ${draftPhotos.length} / ${maxAllowed}`;
+      label.textContent = `Foto: ${draftPhotos.length} / ${maxAllowed}`;
 
       grid.innerHTML = draftPhotos.map((item, index) => `
         <div class="photo-preview-item">
@@ -1604,7 +1490,7 @@
       const errEl = document.getElementById("photoLimitError");
       if (!url) return false;
       if (draftPhotos.length >= maxAllowed) {
-        errEl.textContent = `Massimo ${maxAllowed} foto consentite.`;
+        errEl.textContent = `Massimo ${maxAllowed} foto.`;
         return false;
       }
       draftPhotos.push({ type: "url", preview: url });
@@ -1753,7 +1639,7 @@
     document.getElementById("loginForm").addEventListener("submit", (e) => {
       e.preventDefault();
       if (document.getElementById("loginPassword").value !== ACCESSO_PASSWORD) {
-        document.getElementById("loginError").textContent = "Password non corretta.";
+        document.getElementById("loginError").textContent = "Password errata.";
         return;
       }
       document.getElementById("loginError").textContent = "";
@@ -1773,13 +1659,13 @@
       const file = e.target.files && e.target.files[0];
       if (!file || !isPrivateUnlocked) return;
       const statusEl = document.getElementById("heroUploadStatus");
-      statusEl.textContent = "Caricamento in corso...";
+      statusEl.textContent = "Caricamento...";
       try {
         const uploadedUrl = await uploadToCloudinary(file);
         saveFixedHero(uploadedUrl);
-        statusEl.textContent = "Aggiornato con successo!";
+        statusEl.textContent = "Aggiornato!";
       } catch (err) {
-        statusEl.textContent = "Errore: " + err.message;
+        statusEl.textContent = "Errore";
       }
       e.target.value = "";
     });
@@ -1831,7 +1717,7 @@
       const itemsToProcess = draftPhotos.slice(0, maxAllowed);
 
       saveBtn.disabled = true;
-      saveBtn.textContent = "Salvataggio in corso...";
+      saveBtn.textContent = "Salvataggio...";
 
       try {
         const finalImageUrls = [];
@@ -1864,7 +1750,7 @@
         syncFormTypeUI();
         closeModal("addModal");
       } catch (err) {
-        document.getElementById("photoLimitError").textContent = "Errore: " + err.message;
+        document.getElementById("photoLimitError").textContent = "Errore di salvataggio";
       } finally {
         saveBtn.disabled = false;
         saveBtn.textContent = "Salva nell'archivio";
