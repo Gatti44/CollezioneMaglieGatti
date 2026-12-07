@@ -1,0 +1,10 @@
+{
+  "heroImage": "foto_maglie_iniziale.jpg",
+  "jerseys": [
+    { "id": "GC-3833", "type": "maglia", "team": "Arsenal", "season": "2017-18", "league": "Premier League", "images": [] },
+    { "id": "GC-6691", "type": "maglia", "team": "Brasile", "season": "2014", "league": "Nazionale", "images": [] },
+    { "id": "GC-4120", "type": "maglia", "team": "Manchester United", "season": "2021-22", "league": "Premier League", "images": [] },
+    { "id": "GC-3353", "type": "maglia", "team": "FC Barcelona", "season": "2022-23", "league": "La Liga", "images": [] },
+    { "id": "GC-5112", "type": "maglia", "team": "Inghilterra", "season": "1992", "league": "Nazionale", "images": [] }
+  ]
+}
