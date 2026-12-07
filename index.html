@@ -43,7 +43,7 @@
       min-height: 100vh;
     }
 
-    /* Header pulito senza contatore */
+    /* Header pulito */
     header {
       position: sticky;
       top: 0;
@@ -118,9 +118,9 @@
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(11, 13, 17, 0.9) 0%,
-        rgba(11, 13, 17, 0.78) 55%,
-        rgba(11, 13, 17, 0.88) 100%
+        rgba(11, 13, 17, 0.85) 0%,
+        rgba(11, 13, 17, 0.68) 55%,
+        rgba(11, 13, 17, 0.85) 100%
       );
       z-index: 1;
       pointer-events: none;
@@ -283,7 +283,6 @@
       margin-bottom: 20px;
     }
 
-    /* Filtri in linea senza scroll orizzontale */
     .category-filter-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -369,7 +368,6 @@
       color: var(--muted);
     }
 
-    /* Griglia card a 2 colonne */
     .grid-jerseys {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -417,7 +415,6 @@
       background: #151921;
     }
 
-    /* Scritta pezzo rimpicciolita sopra la foto */
     .type-pill {
       position: absolute;
       top: 4px;
@@ -468,7 +465,6 @@
       margin-top: 2px;
     }
 
-    /* Curator box */
     .curator-box {
       max-width: 1240px;
       margin: 0 auto 32px;
@@ -525,7 +521,11 @@
       text-align: center;
     }
 
-    /* Footer */
+    .btn-gold:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     footer {
       border-top: 1px solid var(--border);
       padding: 24px 16px;
@@ -540,7 +540,6 @@
       text-transform: uppercase;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -912,7 +911,6 @@
       line-height: 1.5;
     }
 
-    /* Desktop adjustments */
     @media (min-width: 768px) {
       header { padding: 16px 40px; }
       .brand-link { font-size: 1.4rem; }
@@ -1013,7 +1011,9 @@
         <input type="text" id="searchInput" class="input-dark" placeholder="Cerca squadra, stagione, campionato..." />
       </div>
 
-      <div id="archiveContent"></div>
+      <div id="archiveContent">
+        <p style="color: var(--muted); font-size: 0.85rem;">Caricamento archivio in corso...</p>
+      </div>
     </section>
 
     <section class="curator-box">
@@ -1038,7 +1038,7 @@
     </footer>
   </div>
 
-  <!-- Modal Accesso Privato -->
+  <!-- Modal Accesso Privato con Password e Token -->
   <div class="modal-backdrop" id="loginModal">
     <div class="modal">
       <button type="button" class="modal-close" data-close="loginModal">×</button>
@@ -1046,8 +1046,12 @@
       <h3>Accesso <em>privato</em></h3>
       <form id="loginForm">
         <div class="form-group">
-          <label for="loginPassword">Password</label>
+          <label for="loginPassword">Password del sito *</label>
           <input type="password" id="loginPassword" class="input-dark" placeholder="••••••••" required />
+        </div>
+        <div class="form-group">
+          <label for="loginGithubToken">Token GitHub (serve per salvare online per tutti) *</label>
+          <input type="password" id="loginGithubToken" class="input-dark" placeholder="ghp_..." required />
           <div class="form-error" id="loginError"></div>
         </div>
         <button type="submit" class="btn-gold" style="width: 100%; margin-top: 6px;">Sblocca accesso</button>
@@ -1104,7 +1108,7 @@
             <label for="newLeague">Campionato (opzionale)</label>
             <input type="text" id="newLeague" class="input-dark" placeholder="Es. Serie A" />
           </div>
-          <button type="submit" id="saveJerseyBtn" class="btn-gold" style="width: 100%; margin-top: 6px;">Salva nell'archivio</button>
+          <button type="submit" id="saveJerseyBtn" class="btn-gold" style="width: 100%; margin-top: 6px;">Pubblica per tutti</button>
         </form>
       </div>
 
@@ -1120,7 +1124,7 @@
             <img id="heroPickerPreview" src="" alt="" />
           </div>
           <div class="cta-row" style="margin-bottom: 0;">
-            <label class="btn-outline" for="heroFileInput" style="width: 100%; text-align: center;">Scegli foto dal PC</label>
+            <label class="btn-outline" for="heroFileInput" style="width: 100%; text-align: center;">Scegli foto</label>
             <input type="file" id="heroFileInput" accept="image/*" hidden />
             <button type="button" class="btn-add-url" id="resetHeroBtn" style="height: 40px; width: 100%;">Ripristina</button>
           </div>
@@ -1148,10 +1152,11 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "gatti_collection_jerseys_netlify_v1";
-    const FIXED_HERO_KEY = "gatti_collection_fixed_hero_netlify_v1";
-    const DEFAULT_FIXED_HERO = "foto_maglie_iniziale.jpg";
+    const GITHUB_OWNER = "Gatti44";
+    const GITHUB_REPO = "CollezioneMaglieGatti";
+    const GITHUB_DATA_FILE = "jerseys.json";
     const ACCESSO_PASSWORD = "Maglie2009!";
+    const DEFAULT_FIXED_HERO = "foto_maglie_iniziale.jpg";
 
     const CLOUDINARY_CLOUD_NAME = "tixjvwvm";
     const CLOUDINARY_UPLOAD_PRESET = "Maglie-presets";
@@ -1159,16 +1164,10 @@
     const MAX_PHOTOS_PER_JERSEY = 4;
     const MAX_PHOTOS_PER_SHORTS = 2;
 
-    const defaultJerseys = [
-      { id: "GC-3833", type: "maglia", team: "Arsenal", season: "2017-18", league: "Premier League", images: [] },
-      { id: "GC-6691", type: "maglia", team: "Brasile", season: "2014", league: "Nazionale", images: [] },
-      { id: "GC-4120", type: "maglia", team: "Manchester United", season: "2021-22", league: "Premier League", images: [] },
-      { id: "GC-3353", type: "maglia", team: "FC Barcelona", season: "2022-23", league: "La Liga", images: [] },
-      { id: "GC-5112", type: "maglia", team: "Inghilterra", season: "1992", league: "Nazionale", images: [] }
-    ];
-
-    let jerseys = loadJerseys();
-    let fixedHeroImage = loadFixedHero();
+    let jerseys = [];
+    let fixedHeroImage = DEFAULT_FIXED_HERO;
+    let currentFileSha = null;
+    let savedGithubToken = localStorage.getItem("gatti_gh_token") || "";
     let isPrivateUnlocked = false;
     let activeCategoryFilter = "all";
     let draftPhotos = [];
@@ -1186,34 +1185,78 @@
       return { ...item, type, images: baseList.slice(0, maxAllowed) };
     }
 
-    function loadJerseys() {
+    // Caricamento pubblico da GitHub API (visibile a tutti)
+    async function loadDataFromGitHub() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed)) return parsed.map(normalizeJersey);
-        }
-      } catch (e) {}
-      return defaultJerseys.map(normalizeJersey);
-    }
+        const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_DATA_FILE}?t=${Date.now()}`;
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("File non trovato");
+        const data = await response.json();
+        currentFileSha = data.sha;
+        const decodedContent = decodeURIComponent(escape(atob(data.content)));
+        const parsed = JSON.parse(decodedContent);
 
-    function saveJerseys() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(jerseys)); } catch (e) {}
-    }
-
-    function loadFixedHero() {
-      try {
-        const saved = localStorage.getItem(FIXED_HERO_KEY);
-        return saved !== null ? saved : DEFAULT_FIXED_HERO;
+        jerseys = Array.isArray(parsed.jerseys) ? parsed.jerseys.map(normalizeJersey) : [];
+        fixedHeroImage = parsed.heroImage || DEFAULT_FIXED_HERO;
       } catch (e) {
-        return DEFAULT_FIXED_HERO;
+        console.warn("Uso dati di fallback:", e);
+        jerseys = [
+          { id: "GC-3833", type: "maglia", team: "Arsenal", season: "2017-18", league: "Premier League", images: [] },
+          { id: "GC-6691", type: "maglia", team: "Brasile", season: "2014", league: "Nazionale", images: [] },
+          { id: "GC-4120", type: "maglia", team: "Manchester United", season: "2021-22", league: "Premier League", images: [] },
+          { id: "GC-3353", type: "maglia", team: "FC Barcelona", season: "2022-23", league: "La Liga", images: [] },
+          { id: "GC-5112", type: "maglia", team: "Inghilterra", season: "1992", league: "Nazionale", images: [] }
+        ];
       }
+      renderStatsAndHeroBg();
+      renderGrid();
+      renderDeleteList();
     }
 
-    function saveFixedHero(url) {
-      fixedHeroImage = url;
-      try { localStorage.setItem(FIXED_HERO_KEY, fixedHeroImage); } catch (e) {}
-      renderStatsAndHeroBg();
+    // Salvataggio su GitHub (aggiorna il file per tutti)
+    async function saveDataToGitHub(commitMessage = "Aggiornamento collezione") {
+      if (!savedGithubToken) throw new Error("Token GitHub mancante");
+
+      // Prima recuperiamo lo SHA più aggiornato del file per evitare conflitti
+      const getUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_DATA_FILE}?t=${Date.now()}`;
+      const getRes = await fetch(getUrl, {
+        headers: { Authorization: `token ${savedGithubToken}` }
+      });
+
+      let latestSha = currentFileSha;
+      if (getRes.ok) {
+        const fileInfo = await getRes.json();
+        latestSha = fileInfo.sha;
+      }
+
+      const payload = {
+        heroImage: fixedHeroImage,
+        jerseys: jerseys
+      };
+
+      const encodedContent = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2))));
+      const putUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_DATA_FILE}`;
+
+      const putRes = await fetch(putUrl, {
+        method: "PUT",
+        headers: {
+          Authorization: `token ${savedGithubToken}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: commitMessage,
+          content: encodedContent,
+          sha: latestSha
+        })
+      });
+
+      if (!putRes.ok) {
+        const err = await putRes.json().catch(() => ({}));
+        throw new Error(err.message || "Errore di salvataggio su GitHub. Controlla il Token.");
+      }
+
+      const result = await putRes.json();
+      currentFileSha = result.content.sha;
     }
 
     function compressImage(file, maxWidth = 1400, quality = 0.82) {
@@ -1256,7 +1299,7 @@
 
       if (!response.ok) {
         const errData = await response.json().catch(() => ({}));
-        throw new Error(errData.error?.message || "Errore di caricamento");
+        throw new Error(errData.error?.message || "Errore caricamento foto");
       }
 
       const data = await response.json();
@@ -1312,18 +1355,30 @@
                 <div class="manage-item-sub">${escapeHtml(item.id)}</div>
               </div>
             </div>
-            <button type="button" class="btn-delete-item" onclick="deleteJersey('${escapeHtml(item.id)}')">Elimina</button>
+            <button type="button" class="btn-delete-item" onclick="deleteJersey('${escapeHtml(item.id)}', this)">Elimina</button>
           </div>
         `;
       }).join("");
     }
 
-    window.deleteJersey = function(id) {
+    window.deleteJersey = async function(id, btnEl) {
+      if (!isPrivateUnlocked) return;
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = "Attendere...";
+      }
+      const backup = [...jerseys];
       jerseys = jerseys.filter((j) => j.id !== id);
-      saveJerseys();
-      renderStatsAndHeroBg();
-      renderGrid();
-      renderDeleteList();
+      try {
+        await saveDataToGitHub(`Eliminato pezzo ${id}`);
+        renderStatsAndHeroBg();
+        renderGrid();
+        renderDeleteList();
+      } catch (err) {
+        jerseys = backup;
+        alert("Errore durante l'eliminazione su GitHub: " + err.message);
+        renderDeleteList();
+      }
     };
 
     function switchAdminTab(tabId) {
@@ -1428,22 +1483,19 @@
 
     function updatePrivateUI() {
       const statusEl = document.getElementById("curatorStatus");
-      const headingEl = document.getElementById("curatorHeading");
       const btnEl = document.getElementById("curatorActionBtn");
       const logoutBtn = document.getElementById("logoutBtn");
       const navLabel = document.getElementById("navPrivateLabel");
       const footerBtn = document.getElementById("footerPrivateBtn");
 
       if (isPrivateUnlocked) {
-        statusEl.textContent = "Spazio privato attivo";
-        headingEl.innerHTML = "Gestione <em>archivio</em>";
+        statusEl.textContent = "Spazio privato attivo · Sincronizzato con GitHub";
         btnEl.textContent = "Apri gestione";
         logoutBtn.style.display = "inline-flex";
         navLabel.textContent = "Gestione";
         footerBtn.textContent = "Gestione";
       } else {
         statusEl.textContent = "Area riservata";
-        headingEl.innerHTML = "Gestione <em>archivio</em>";
         btnEl.textContent = "Accesso privato";
         logoutBtn.style.display = "none";
         navLabel.textContent = "Area Riservata";
@@ -1509,6 +1561,9 @@
         openModal("addModal");
       } else {
         document.getElementById("loginError").textContent = "";
+        if (savedGithubToken) {
+          document.getElementById("loginGithubToken").value = savedGithubToken;
+        }
         openModal("loginModal");
       }
     }
@@ -1638,10 +1693,20 @@
 
     document.getElementById("loginForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      if (document.getElementById("loginPassword").value !== ACCESSO_PASSWORD) {
+      const pass = document.getElementById("loginPassword").value;
+      const token = document.getElementById("loginGithubToken").value.trim();
+
+      if (pass !== ACCESSO_PASSWORD) {
         document.getElementById("loginError").textContent = "Password errata.";
         return;
       }
+      if (!token.startsWith("ghp_") && !token.startsWith("github_pat_")) {
+        document.getElementById("loginError").textContent = "Inserisci un Token GitHub valido.";
+        return;
+      }
+
+      savedGithubToken = token;
+      localStorage.setItem("gatti_gh_token", token);
       document.getElementById("loginError").textContent = "";
       isPrivateUnlocked = true;
       updatePrivateUI();
@@ -1652,28 +1717,38 @@
       renderStatsAndHeroBg();
       switchAdminTab("addPanel");
       openModal("addModal");
-      e.target.reset();
+      document.getElementById("loginPassword").value = "";
     });
 
     document.getElementById("heroFileInput").addEventListener("change", async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file || !isPrivateUnlocked) return;
       const statusEl = document.getElementById("heroUploadStatus");
-      statusEl.textContent = "Caricamento...";
+      statusEl.textContent = "Caricamento su Cloudinary e GitHub...";
       try {
         const uploadedUrl = await uploadToCloudinary(file);
-        saveFixedHero(uploadedUrl);
-        statusEl.textContent = "Aggiornato!";
+        fixedHeroImage = uploadedUrl;
+        await saveDataToGitHub("Aggiornata foto copertina");
+        renderStatsAndHeroBg();
+        statusEl.textContent = "Copertina aggiornata per tutti!";
       } catch (err) {
-        statusEl.textContent = "Errore";
+        statusEl.textContent = "Errore: " + err.message;
       }
       e.target.value = "";
     });
 
-    document.getElementById("resetHeroBtn").addEventListener("click", () => {
+    document.getElementById("resetHeroBtn").addEventListener("click", async () => {
       if (!isPrivateUnlocked) return;
-      saveFixedHero(DEFAULT_FIXED_HERO);
-      document.getElementById("heroUploadStatus").textContent = "Ripristinato.";
+      const statusEl = document.getElementById("heroUploadStatus");
+      statusEl.textContent = "Ripristino...";
+      try {
+        fixedHeroImage = DEFAULT_FIXED_HERO;
+        await saveDataToGitHub("Ripristinata foto copertina");
+        renderStatsAndHeroBg();
+        statusEl.textContent = "Ripristinata per tutti!";
+      } catch (err) {
+        statusEl.textContent = "Errore: " + err.message;
+      }
     });
 
     document.getElementById("fileInput").addEventListener("change", (e) => {
@@ -1717,7 +1792,7 @@
       const itemsToProcess = draftPhotos.slice(0, maxAllowed);
 
       saveBtn.disabled = true;
-      saveBtn.textContent = "Salvataggio...";
+      saveBtn.textContent = "Pubblicazione online in corso...";
 
       try {
         const finalImageUrls = [];
@@ -1731,8 +1806,9 @@
           }
         }
 
+        const newId = `GC-${Math.floor(1000 + Math.random() * 9000)}`;
         jerseys.unshift({
-          id: `GC-${Math.floor(1000 + Math.random() * 9000)}`,
+          id: newId,
           type,
           team,
           season,
@@ -1740,7 +1816,7 @@
           images: finalImageUrls
         });
 
-        saveJerseys();
+        await saveDataToGitHub(`Aggiunto pezzo ${team} (${newId})`);
         renderStatsAndHeroBg();
         renderGrid();
         renderDeleteList();
@@ -1750,19 +1826,19 @@
         syncFormTypeUI();
         closeModal("addModal");
       } catch (err) {
-        document.getElementById("photoLimitError").textContent = "Errore di salvataggio";
+        document.getElementById("photoLimitError").textContent = "Errore: " + err.message;
       } finally {
         saveBtn.disabled = false;
-        saveBtn.textContent = "Salva nell'archivio";
+        saveBtn.textContent = "Pubblica per tutti";
       }
     });
 
     document.getElementById("searchInput").addEventListener("input", renderGrid);
 
+    // Avvio caricando i dati pubblici da GitHub
     syncFormTypeUI();
-    renderStatsAndHeroBg();
-    renderGrid();
     updatePrivateUI();
+    loadDataFromGitHub();
   </script>
 </body>
 </html>
