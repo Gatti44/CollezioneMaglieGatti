@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collezione di Gatti Cristian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1115;
+      --bg-elevated: #161920;
+      --bg-card: #1c2029;
+      --border: rgba(212, 175, 55, 0.24);
+      --border-strong: rgba(212, 175, 55, 0.55);
+      --gold-accent: #d4af37;
+      --gold-dark: #e5c458;
+      --text: #f5f3ee;
+      --muted: #b8bcc6;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      background: linear-gradient(180deg, #0d0f13 0%, #12151c 55%, #0b0d10 100%);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 40px;
+      background: rgba(15, 17, 21, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-link {
+      text-decoration: none;
+      color: var(--text);
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-link em {
+      font-style: italic;
+      color: var(--gold-accent);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .header-right a,
+    .header-right button {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .header-right a:hover,
+    .header-right button:hover {
+      color: var(--text);
+    }
+
+    .btn-private-compact {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px !important;
+      font-size: 0.64rem !important;
+      letter-spacing: 0.12em !important;
+      border: 1px solid var(--border-strong) !important;
+      background: rgba(28, 32, 41, 0.9) !important;
+      color: var(--gold-accent) !important;
+      font-weight: 600;
+    }
+
+    .btn-private-compact:hover {
+      background: var(--gold-accent) !important;
+      color: #0f1115 !important;
+      border-color: var(--gold-accent) !important;
+    }
+
+    /* Prima parte (Hero) con sfumatura scura a sinistra che svanisce verso destra e finisce col testo */
+    .hero-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background: #0f1115;
+    }
+
+    .hero-bg-photo {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 1;
+      filter: none;
+      z-index: 0;
+      transition: background-image 0.4s ease;
+    }
+
+    .hero-bg-gold-fade {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 58%;
+      background: linear-gradient(
+        90deg,
+        rgba(11, 13, 17, 0.9) 0%,
+        rgba(11, 13, 17, 0.68) 45%,
+        rgba(11, 13, 17, 0.25) 78%,
+        rgba(11, 13, 17, 0) 100%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 78px 40px 84px 20px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: end;
+    }
+
+    .kicker-line {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(3rem, 5.4vw, 4.7rem);
+      line-height: 1.03;
+      margin-bottom: 20px;
+      color: var(--text);
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-accent);
+    }
+
+    .hero-desc {
+      max-width: 480px;
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 32px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border: 1px solid var(--border-strong);
+      background: rgba(28, 32, 41, 0.88);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.22s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--gold-accent);
+      color: #0f1115;
+      border-color: var(--gold-accent);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      line-height: 1;
+      color: var(--text);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+    }
+
+    .stat-num.accent {
+      color: var(--gold-accent);
+      font-style: italic;
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Sezione Galleria / Archivio su sfondo nero */
+    .archive-wrapper {
+      background: linear-gradient(180deg, #12151c 0%, #0b0d11 100%);
+    }
+
+    .archive-section {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 68px 40px;
+    }
+
+    .archive-header {
+      margin-bottom: 22px;
+    }
+
+    .archive-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .archive-header h2 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.2rem, 4vw, 3.1rem);
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .count-right {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      line-height: 1;
+      color: var(--gold-accent);
+    }
+
+    .count-number {
+      font-size: clamp(2.2rem, 4vw, 3.1rem);
+      font-weight: 400;
+    }
+
+    .count-word {
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 400;
+      color: var(--gold-dark);
+    }
+
+    .archive-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .category-filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip-btn {
+      padding: 9px 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-chip-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .filter-chip-btn.active {
+      background: var(--gold-accent);
+      color: #0f1115;
+      border-color: var(--gold-accent);
+    }
+
+    .input-dark {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px 16px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .input-dark::placeholder {
+      color: #848996;
+    }
+
+    .input-dark:focus {
+      border-color: var(--gold-accent);
+    }
+
+    select.input-dark option {
+      background: #161920;
+      color: #f5f3ee;
+    }
+
+    .subsection-block {
+      margin-bottom: 46px;
+    }
+
+    .subsection-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .subsection-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .subsection-title {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    .subsection-title em {
+      font-style: italic;
+      color: var(--gold-accent);
+    }
+
+    .subsection-count {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .grid-jerseys {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .jersey-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .jersey-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .jersey-thumb {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #14171e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .jersey-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .jersey-card:hover .jersey-thumb img {
+      transform: scale(1.03);
+    }
+
+    .empty-photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: linear-gradient(135deg, #1b1f28 0%, #12151b 100%);
+    }
+
+    .type-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 17, 21, 0.9);
+      color: var(--gold-accent);
+      border: 1px solid var(--border-strong);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+    }
+
+    .photo-badge {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(15, 17, 21, 0.88);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+    }
+
+    .jersey-info {
+      padding: 18px 20px 22px;
+    }
+
+    .jersey-name {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .jersey-season {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    /* Curator / Accesso Privato Banner */
+    .curator-box {
+      max-width: 1240px;
+      margin: 0 auto 60px;
+      padding: 0 40px;
+    }
+
+    .curator-inner {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      padding: 30px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .curator-kicker {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .curator-inner h3 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 2.05rem;
+      color: var(--text);
+    }
+
+    .curator-inner h3 em {
+      color: var(--gold-accent);
+      font-style: italic;
+    }
+
+    .curator-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      background: var(--gold-accent);
+      color: #0f1115;
+      border: 1px solid var(--gold-accent);
+      padding: 12px 20px;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: var(--gold-dark);
+      border-color: var(--gold-dark);
+      color: #0b0d10;
+    }
+
+    .btn-gold:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 40px;
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* Modals nero, oro e bianco */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 6, 8, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 34px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-wide {
+      max-width: 720px;
+      padding: 38px 40px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: var(--text);
+    }
+
+    .modal-kicker {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .modal h3 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 2.1rem;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+
+    .modal h3 em {
+      color: var(--gold-accent);
+      font-style: italic;
+    }
+
+    /* Schede / Sezioni separate nel pannello privato */
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+
+    .admin-tab-btn {
+      padding: 9px 15px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .admin-tab-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .admin-tab-btn.active {
+      background: var(--gold-accent);
+      color: #0f1115;
+      border-color: var(--gold-accent);
+    }
+
+    .admin-panel {
+      display: none;
+    }
+
+    .admin-panel.active {
+      display: block;
+    }
+
+    .manage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .manage-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .manage-item-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .manage-item-thumb {
+      width: 58px;
+      height: 44px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #12151b;
+      flex-shrink: 0;
+    }
+
+    .manage-item-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .manage-item-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .btn-delete-item {
+      padding: 8px 13px;
+      background: rgba(185, 45, 35, 0.14);
+      border: 1px solid rgba(240, 95, 82, 0.45);
+      color: #ff8a80;
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .btn-delete-item:hover:not(:disabled) {
+      background: #c62828;
+      color: var(--text);
+      border-color: #c62828;
+    }
+
+    .hero-panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 18px;
+    }
+
+    .hero-panel-preview-box {
+      width: 100%;
+      height: 190px;
+      border: 1px solid var(--border);
+      background: #12151b;
+      overflow: hidden;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-panel-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .form-error {
+      color: #ff8a80;
+      font-size: 0.8rem;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .upload-box {
+      display: block;
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-card);
+      padding: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .upload-box:hover {
+      border-color: var(--gold-accent);
+      color: var(--text);
+    }
+
+    .url-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-add-url {
+      padding: 0 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .btn-add-url:hover {
+      background: var(--gold-accent);
+      color: #0f1115;
+      border-color: var(--gold-accent);
+    }
+
+    .photo-preview-grid {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 6px;
+    }
+
+    .photo-preview-item {
+      position: relative;
+      flex: 0 0 84px;
+      aspect-ratio: 1 / 1;
+      scroll-snap-align: start;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+
+    .photo-preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-remove-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 20px;
+      height: 20px;
+      border: none;
+      background: rgba(15, 17, 21, 0.88);
+      color: var(--text);
+      font-size: 0.75rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .photo-remove-btn:hover {
+      background: #c62828;
+      color: var(--text);
+    }
+
+    .detail-stage {
+      position: relative;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      background: #12151b;
+      overflow: hidden;
+      min-height: 180px;
+    }
+
+    .detail-carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+
+    .detail-carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .detail-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+    }
+
+    .detail-img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-counter-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 3;
+      padding: 2px 7px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      background: rgba(15, 17, 21, 0.88);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      line-height: 1.35;
+      pointer-events: none;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--border-strong);
+      background: rgba(15, 17, 21, 0.82);
+      color: var(--text);
+      font-size: 1.1rem;
+      line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .carousel-arrow.visible {
+      display: inline-flex;
+    }
+
+    .carousel-arrow:hover {
+      background: var(--gold-accent);
+      color: #0f1115;
+    }
+
+    .carousel-arrow.prev {
+      left: 8px;
+    }
+
+    .carousel-arrow.next {
+      right: 8px;
+    }
+
+    .detail-thumbs {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 2px 0 4px;
+    }
+
+    .detail-thumb-btn {
+      flex: 0 0 60px;
+      width: 60px;
+      height: 44px;
+      border: 1px solid var(--border);
+      padding: 0;
+      background: none;
+      scroll-snap-align: start;
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0.65;
+      transition: all 0.2s ease;
+    }
+
+    .detail-thumb-btn.active,
+    .detail-thumb-btn:hover {
+      opacity: 1;
+      border-color: var(--gold-accent);
+      transform: translateY(-1px);
+    }
+
+    .detail-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-meta-list {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .detail-meta-list div {
+      margin-bottom: 2px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-bg-gold-fade {
+        width: 100%;
+        height: 75%;
+        bottom: auto;
+        background: linear-gradient(
+          180deg,
+          rgba(11, 13, 17, 0.88) 0%,
+          rgba(11, 13, 17, 0.55) 65%,
+          rgba(11, 13, 17, 0) 100%
+        );
+      }
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 46px 20px 56px;
+      }
+      header,
+      .archive-section,
+      .curator-box,
+      footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .header-right {
+        gap: 12px;
+      }
+      .modal-wide {
+        padding: 26px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="brand-link">Collezione di <em>Gatti Cristian</em></a>
+    <div class="header-right">
+      <span id="headerCount">5 MAGLIE · 0 PANTALONCINI</span>
+      <a href="#archivio" onclick="setCategoryFilter('all')">Collezione</a>
+      <button type="button" id="openLoginBtn" class="btn-private-compact" title="Accesso privato">
+        <span id="navPrivateLabel">Area Riservata</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="hero-wrapper">
+    <div class="hero-bg-photo" id="heroBgPhoto"></div>
+    <div class="hero-bg-gold-fade"></div>
+
+    <section class="hero">
+      <div>
+        <p class="kicker-line">Trame che restano nel tempo</p>
+        <h1>Ogni maglia custodisce <em>una</em> stagione.</h1>
+        <p class="hero-desc">
+          Una collezione privata esposta come in un museo: maglie, pantaloncini, stagioni e tessuti che raccontano storie uniche.
+        </p>
+        <div class="cta-row">
+          <a href="#archivio" class="btn-outline" onclick="setCategoryFilter('all')">Entra in galleria</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num" id="heroShirtsCount">005</div>
+            <div class="stat-label">Maglie</div>
+          </div>
+          <div>
+            <div class="stat-num" id="heroShortsCount">000</div>
+            <div class="stat-label">Pantaloncini</div>
+          </div>
+          <div>
+            <div class="stat-num accent">Naturalmente</div>
+            <div class="stat-label">Magnifiche</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="archive-wrapper">
+    <section id="archivio" class="archive-section">
+      <div class="archive-header">
+        <p class="kicker-line">Catalogo completo</p>
+        <div class="archive-title-row">
+          <h2>La collezione</h2>
+          <div class="count-right" id="resultsCount">
+            <span class="count-number">5</span>
+            <span class="count-word">pezzi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="archive-controls">
+        <div class="category-filter-bar" role="tablist" aria-label="Filtra collezione">
+          <button type="button" class="filter-chip-btn active" data-filter="all" onclick="setCategoryFilter('all')">Tutta la collezione</button>
+          <button type="button" class="filter-chip-btn" data-filter="maglie" onclick="setCategoryFilter('maglie')">Maglie</button>
+          <button type="button" class="filter-chip-btn" data-filter="pantaloncini" onclick="setCategoryFilter('pantaloncini')">Pantaloncini</button>
+        </div>
+        <input type="text" id="searchInput" class="input-dark" placeholder="Cerca squadra, stagione, campionato o pantaloncini..." />
+      </div>
+
+      <div id="archiveContent"></div>
+    </section>
+
+    <section class="curator-box">
+      <div class="curator-inner">
+        <div>
+          <p class="curator-kicker" id="curatorStatus">Area riservata</p>
+          <h3 id="curatorHeading">Gestione <em>archivio</em></h3>
+        </div>
+        <div class="curator-actions">
+          <button type="button" class="btn-gold" id="curatorActionBtn">Accesso privato</button>
+          <button type="button" class="btn-outline" id="logoutBtn" style="display: none;">Esci</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <a href="#" class="brand-link">Collezione di <em>Gatti Cristian</em></a>
+      <div class="header-right">
+        <a href="#archivio" onclick="setCategoryFilter('all')">Collezione</a>
+        <button type="button" id="footerPrivateBtn">Accesso privato</button>
+        <span>© 2026 Gatti Cristian</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal Accesso Privato (Solo Password) -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal">
+      <button type="button" class="modal-close" data-close="loginModal">×</button>
+      <p class="modal-kicker">Area Riservata</p>
+      <h3>Accesso <em>privato</em></h3>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" class="input-dark" placeholder="••••••••" required />
+          <div class="form-error" id="loginError"></div>
+        </div>
+        <button type="submit" id="loginSubmitBtn" class="btn-gold" style="width: 100%; margin-top: 6px;">Sblocca accesso privato</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Gestione Archivio (Sezioni Separate) -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal modal-wide">
+      <button type="button" class="modal-close" data-close="addModal">×</button>
+      <p class="modal-kicker">Spazio Privato</p>
+      <h3>Gestione <em>archivio</em></h3>
+
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab-btn active" data-admin-tab="addPanel">Crea / Aggiungi</button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="deletePanel">Elimina pezzo</button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="heroPanel">Foto principale</button>
+      </div>
+
+      <!-- Sezione 1: Crea / Aggiungi maglia o pantaloncini -->
+      <div class="admin-panel active" id="addPanel">
+        <form id="addJerseyForm">
+          <div class="form-group">
+            <label for="newItemType">Tipologia pezzo *</label>
+            <select id="newItemType" class="input-dark" required>
+              <option value="maglia">Maglia (max 4 foto)</option>
+              <option value="pantaloncini">Pantaloncini (max 2 foto)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label id="photoLabel">Foto maglia (massimo 4)</label>
+            <label class="upload-box" for="fileInput">
+              <span id="fileLabel">Carica foto dal dispositivo (fino a 4 in totale)</span>
+              <input type="file" id="fileInput" accept="image/*" multiple hidden />
+            </label>
+            <div class="url-row">
+              <input type="url" id="newImageUrl" class="input-dark" placeholder="Oppure incolla URL immagine..." />
+              <button type="button" class="btn-add-url" id="addUrlPhotoBtn">+ Foto</button>
+            </div>
+            <div class="form-error" id="photoLimitError"></div>
+            <div class="photo-preview-grid" id="photoPreviewGrid"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="newTeam">Squadra *</label>
+            <input type="text" id="newTeam" class="input-dark" placeholder="Es. Juventus" required />
+          </div>
+          <div class="form-group">
+            <label for="newSeason">Stagione *</label>
+            <input type="text" id="newSeason" class="input-dark" placeholder="Es. 1996-97" required />
+          </div>
+          <div class="form-group">
+            <label for="newLeague">Campionato (opzionale)</label>
+            <input type="text" id="newLeague" class="input-dark" placeholder="Es. Serie A" />
+          </div>
+          <button type="submit" id="saveJerseyBtn" class="btn-gold" style="width: 100%; margin-top: 6px;">Salva nell'archivio</button>
+        </form>
+      </div>
+
+      <!-- Sezione 2: Elimina pezzo -->
+      <div class="admin-panel" id="deletePanel">
+        <p class="curator-kicker" style="margin-bottom: 12px;">Seleziona una maglia o un paio di pantaloncini da rimuovere</p>
+        <div class="manage-list" id="deleteJerseyList"></div>
+      </div>
+
+      <!-- Sezione 3: Foto principale -->
+      <div class="admin-panel" id="heroPanel">
+        <div class="hero-panel-card">
+          <p class="curator-kicker" style="margin-bottom: 10px;">Immagine iniziale fissa della pagina</p>
+          <div class="hero-panel-preview-box" id="heroPanelPreviewBox">
+            <img id="heroPickerPreview" src="" alt="Anteprima foto principale" />
+          </div>
+          <div class="cta-row" style="margin-bottom: 0;">
+            <label class="btn-outline" for="heroFileInput">Scegli foto dal PC</label>
+            <input type="file" id="heroFileInput" accept="image/*" hidden />
+            <button type="button" class="btn-add-url" id="resetHeroBtn" style="height: 41px;">Ripristina iniziale</button>
+          </div>
+          <div class="form-error" id="heroUploadStatus" style="color: var(--muted);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Dettaglio Pezzo -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <button type="button" class="modal-close" data-close="detailModal">×</button>
+      <p class="modal-kicker" id="detailCode">GC-0000</p>
+      <h3 id="detailTitle">Squadra</h3>
+      <div class="detail-stage">
+        <div class="detail-carousel" id="detailCarousel"></div>
+        <button type="button" class="carousel-arrow prev" id="prevSlideBtn" aria-label="Foto precedente">‹</button>
+        <button type="button" class="carousel-arrow next" id="nextSlideBtn" aria-label="Foto successiva">›</button>
+        <span class="detail-counter-badge" id="detailPhotoCounter" style="display: none;"></span>
+      </div>
+      <div class="detail-thumbs" id="detailThumbs"></div>
+      <div id="detailMeta" class="detail-meta-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "gatti_collection_jerseys_netlify_v1";
+    const FIXED_HERO_KEY = "gatti_collection_fixed_hero_netlify_v1";
+    const DEFAULT_FIXED_HERO = "foto_maglie_iniziale.jpg";
+    const ACCESSO_PASSWORD = "Maglie2009!";
+
+    // Configurazione Cloudinary
+    const CLOUDINARY_CLOUD_NAME = "tixjvwvm";
+    const CLOUDINARY_UPLOAD_PRESET = "Maglie-presets";
+
+    const MAX_PHOTOS_PER_JERSEY = 4;
+    const MAX_PHOTOS_PER_SHORTS = 2;
+
+    const defaultJerseys = [
+      {
+        id: "GC-3833",
+        type: "maglia",
+        team: "Arsenal",
+        season: "2017-18",
+        league: "Premier League",
+        images: []
+      },
+      {
+        id: "GC-6691",
+        type: "maglia",
+        team: "Brasile",
+        season: "2014",
+        league: "Nazionale",
+        images: []
+      },
+      {
+        id: "GC-4120",
+        type: "maglia",
+        team: "Manchester United",
+        season: "2021-22",
+        league: "Premier League",
+        images: []
+      },
+      {
+        id: "GC-3353",
+        type: "maglia",
+        team: "FC Barcelona",
+        season: "2022-23",
+        league: "La Liga",
+        images: []
+      },
+      {
+        id: "GC-5112",
+        type: "maglia",
+        team: "Inghilterra",
+        season: "1992",
+        league: "Nazionale",
+        images: []
+      }
+    ];
+
+    let jerseys = loadJerseys();
+    let fixedHeroImage = loadFixedHero();
+    let isPrivateUnlocked = false;
+    let activeCategoryFilter = "all";
+    let draftPhotos = [];
+    let activeDetailPhotos = [];
+    let activeDetailIndex = 0;
+
+    function getMaxPhotosForType(itemType) {
+      return itemType === "pantaloncini" ? MAX_PHOTOS_PER_SHORTS : MAX_PHOTOS_PER_JERSEY;
+    }
+
+    function normalizeJersey(item) {
+      const type = item.type === "pantaloncini" ? "pantaloncini" : "maglia";
+      const maxAllowed = getMaxPhotosForType(type);
+      const baseList = Array.isArray(item.images)
+        ? item.images.filter(Boolean)
+        : item.image
+          ? [item.image]
+          : [];
+      return {
+        ...item,
+        type,
+        images: baseList.slice(0, maxAllowed)
+      };
+    }
+
+    function loadJerseys() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed.map(normalizeJersey);
+        }
+      } catch (e) {}
+      return defaultJerseys.map(normalizeJersey);
+    }
+
+    function saveJerseys() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(jerseys));
+      } catch (e) {}
+    }
+
+    function loadFixedHero() {
+      try {
+        const saved = localStorage.getItem(FIXED_HERO_KEY);
+        return saved !== null ? saved : DEFAULT_FIXED_HERO;
+      } catch (e) {
+        return DEFAULT_FIXED_HERO;
+      }
+    }
+
+    function saveFixedHero(url) {
+      fixedHeroImage = url;
+      try {
+        localStorage.setItem(FIXED_HERO_KEY, fixedHeroImage);
+      } catch (e) {}
+      renderStatsAndHeroBg();
+    }
+
+    function compressImage(file, maxWidth = 1400, quality = 0.82) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            canvas.toBlob(
+              (blob) => resolve(blob || file),
+              "image/jpeg",
+              quality
+            );
+          };
+          img.onerror = () => resolve(file);
+          img.src = event.target.result;
+        };
+        reader.onerror = () => resolve(file);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadToCloudinary(file) {
+      const compressedBlob = await compressImage(file);
+      const formData = new FormData();
+      formData.append("file", compressedBlob, file.name || "pezzo.jpg");
+      formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+      const response = await fetch(
+        `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+        {
+          method: "POST",
+          body: formData
+        }
+      );
+
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData.error?.message || "Errore durante il caricamento su Cloudinary");
+      }
+
+      const data = await response.json();
+      return data.secure_url;
+    }
+
+    function renderStatsAndHeroBg() {
+      const shirtsCount = jerseys.filter((j) => j.type !== "pantaloncini").length;
+      const shortsCount = jerseys.filter((j) => j.type === "pantaloncini").length;
+
+      document.getElementById("headerCount").textContent =
+        `${shirtsCount} ${shirtsCount === 1 ? "MAGLIA" : "MAGLIE"} · ${shortsCount} ${shortsCount === 1 ? "PANTALONCINO" : "PANTALONCINI"}`;
+      document.getElementById("heroShirtsCount").textContent = String(shirtsCount).padStart(3, "0");
+      document.getElementById("heroShortsCount").textContent = String(shortsCount).padStart(3, "0");
+
+      const heroBgEl = document.getElementById("heroBgPhoto");
+      const miniPreview = document.getElementById("heroPickerPreview");
+      const previewBox = document.getElementById("heroPanelPreviewBox");
+
+      if (fixedHeroImage) {
+        const safeUrl = String(fixedHeroImage).replace(/"/g, "%22");
+        heroBgEl.style.backgroundImage = `url("${safeUrl}")`;
+        if (miniPreview) {
+          miniPreview.src = fixedHeroImage;
+          miniPreview.style.display = "block";
+        }
+        if (previewBox) {
+          const emptyMsg = previewBox.querySelector(".empty-photo-placeholder");
+          if (emptyMsg) emptyMsg.remove();
+        }
+      } else {
+        heroBgEl.style.backgroundImage = "none";
+        if (miniPreview) {
+          miniPreview.removeAttribute("src");
+          miniPreview.style.display = "none";
+        }
+        if (previewBox && !previewBox.querySelector(".empty-photo-placeholder")) {
+          const div = document.createElement("div");
+          div.className = "empty-photo-placeholder";
+          div.textContent = "Nessuna foto principale impostata";
+          previewBox.appendChild(div);
+        }
+      }
+    }
+
+    function renderDeleteList() {
+      const listEl = document.getElementById("deleteJerseyList");
+      if (!listEl) return;
+
+      if (!jerseys.length) {
+        listEl.innerHTML = '<p style="color: var(--muted); font-size: 0.9rem;">Non ci sono pezzi nell\'archivio.</p>';
+        return;
+      }
+
+      listEl.innerHTML = jerseys.map((item) => {
+        const typeLabel = item.type === "pantaloncini" ? "Pantaloncini" : "Maglia";
+        const thumb = item.images && item.images[0]
+          ? `<img src="${escapeHtml(item.images[0])}" alt="${escapeHtml(item.team)}" class="manage-item-thumb" />`
+          : `<div class="manage-item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:var(--muted);">No foto</div>`;
+        return `
+          <div class="manage-item">
+            <div class="manage-item-info">
+              ${thumb}
+              <div>
+                <div class="manage-item-title">[${typeLabel}] ${escapeHtml(item.team)} · ${escapeHtml(item.season)}</div>
+                <div class="manage-item-sub">${escapeHtml(item.id)}${item.league ? ` · ${escapeHtml(item.league)}` : ""}</div>
+              </div>
+            </div>
+            <button type="button" class="btn-delete-item" onclick="deleteJersey('${escapeHtml(item.id)}')">Elimina</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.deleteJersey = function(id) {
+      jerseys = jerseys.filter((j) => j.id !== id);
+      saveJerseys();
+      renderStatsAndHeroBg();
+      renderGrid();
+      renderDeleteList();
+    };
+
+    function switchAdminTab(tabId) {
+      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.adminTab === tabId);
+      });
+      document.querySelectorAll(".admin-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === tabId);
+      });
+      if (tabId === "deletePanel") {
+        renderDeleteList();
+      } else if (tabId === "heroPanel") {
+        renderStatsAndHeroBg();
+      }
+    }
+
+    window.setCategoryFilter = function(filterValue) {
+      activeCategoryFilter = filterValue;
+      document.querySelectorAll(".filter-chip-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === filterValue);
+      });
+      renderGrid();
+    };
+
+    function renderCardHtml(item) {
+      const photoCount = item.images.length;
+      const isShorts = item.type === "pantaloncini";
+      const typeLabel = isShorts ? "Pantaloncini" : "Maglia";
+      const badgeHtml = photoCount > 1
+        ? `<span class="photo-badge">${photoCount} foto</span>`
+        : "";
+      const mediaHtml = photoCount > 0
+        ? `<img src="${escapeHtml(item.images[0])}" alt="${escapeHtml(item.team)} ${escapeHtml(item.season)}" loading="lazy" />`
+        : `<div class="empty-photo-placeholder">Carica foto dall'area riservata</div>`;
+
+      return `
+        <article class="jersey-card" onclick="openDetail('${escapeHtml(item.id)}')">
+          <div class="jersey-thumb">
+            <span class="type-pill">${typeLabel}</span>
+            ${mediaHtml}
+            ${badgeHtml}
+          </div>
+          <div class="jersey-info">
+            <div class="jersey-name">${escapeHtml(item.team)}</div>
+            <div class="jersey-season">${escapeHtml(item.season)}${item.league ? ` · ${escapeHtml(item.league)}` : ""}</div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderGrid() {
+      const queryText = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const matchesQuery = (item) => {
+        const typeText = item.type === "pantaloncini" ? "pantaloncini short shorts" : "maglia jersey";
+        return (
+          !queryText ||
+          item.team.toLowerCase().includes(queryText) ||
+          item.season.toLowerCase().includes(queryText) ||
+          item.id.toLowerCase().includes(queryText) ||
+          typeText.includes(queryText) ||
+          (item.league && item.league.toLowerCase().includes(queryText))
+        );
+      };
+
+      const shirtsList = jerseys.filter((j) => j.type !== "pantaloncini" && matchesQuery(j));
+      const shortsList = jerseys.filter((j) => j.type === "pantaloncini" && matchesQuery(j));
+
+      const visibleCount =
+        activeCategoryFilter === "maglie"
+          ? shirtsList.length
+          : activeCategoryFilter === "pantaloncini"
+            ? shortsList.length
+            : shirtsList.length + shortsList.length;
+
+      const word = visibleCount === 1 ? "pezzo" : "pezzi";
+      document.getElementById("resultsCount").innerHTML =
+        `<span class="count-number">${visibleCount}</span><span class="count-word">${word}</span>`;
+
+      const container = document.getElementById("archiveContent");
+
+      if (visibleCount === 0) {
+        container.innerHTML = '<p style="color: var(--muted);">Nessun elemento trovato con questo filtro o ricerca.</p>';
+        return;
+      }
+
+      let html = "";
+
+      if (activeCategoryFilter === "all" || activeCategoryFilter === "maglie") {
+        html += `
+          <div class="subsection-block" id="sezione-maglie">
+            <div class="subsection-header">
+              <h3 class="subsection-title">Sezione <em>Maglie</em></h3>
+              <span class="subsection-count">${shirtsList.length} ${shirtsList.length === 1 ? "maglia" : "maglie"}</span>
+            </div>
+            ${
+              shirtsList.length
+                ? `<div class="grid-jerseys">${shirtsList.map(renderCardHtml).join("")}</div>`
+                : '<p style="color: var(--muted);">Nessuna maglia corrispondente.</p>'
+            }
+          </div>
+        `;
+      }
+
+      if (activeCategoryFilter === "all" || activeCategoryFilter === "pantaloncini") {
+        html += `
+          <div class="subsection-block" id="sezione-pantaloncini">
+            <div class="subsection-header">
+              <h3 class="subsection-title">Sezione <em>Pantaloncini</em></h3>
+              <span class="subsection-count">${shortsList.length} ${shortsList.length === 1 ? "paio" : "paia"}</span>
+            </div>
+            ${
+              shortsList.length
+                ? `<div class="grid-jerseys">${shortsList.map(renderCardHtml).join("")}</div>`
+                : '<p style="color: var(--muted);">Nessun pantaloncino ancora inserito. Puoi aggiungerli dall\'Area Riservata (max 2 foto).</p>'
+            }
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function updatePrivateUI() {
+      const statusEl = document.getElementById("curatorStatus");
+      const headingEl = document.getElementById("curatorHeading");
+      const btnEl = document.getElementById("curatorActionBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const navLabel = document.getElementById("navPrivateLabel");
+      const footerBtn = document.getElementById("footerPrivateBtn");
+
+      if (isPrivateUnlocked) {
+        statusEl.textContent = "Spazio privato attivo · Crea maglie o pantaloncini, elimina o cambia foto principale";
+        headingEl.innerHTML = "Gestione <em>archivio</em>";
+        btnEl.textContent = "Apri gestione";
+        logoutBtn.style.display = "inline-flex";
+        navLabel.textContent = "Spazio privato";
+        footerBtn.textContent = "Spazio privato";
+      } else {
+        statusEl.textContent = "Area riservata";
+        headingEl.innerHTML = "Gestione <em>archivio</em>";
+        btnEl.textContent = "Accesso privato";
+        logoutBtn.style.display = "none";
+        navLabel.textContent = "Area Riservata";
+        footerBtn.textContent = "Accesso privato";
+      }
+    }
+
+    function syncFormTypeUI() {
+      const selectedType = document.getElementById("newItemType").value;
+      const maxAllowed = getMaxPhotosForType(selectedType);
+      const errEl = document.getElementById("photoLimitError");
+
+      if (draftPhotos.length > maxAllowed) {
+        const removedItems = draftPhotos.slice(maxAllowed);
+        removedItems.forEach((item) => {
+          if (item.type === "file" && item.preview.startsWith("blob:")) {
+            URL.revokeObjectURL(item.preview);
+          }
+        });
+        draftPhotos = draftPhotos.slice(0, maxAllowed);
+        errEl.textContent = selectedType === "pantaloncini"
+          ? `Per i pantaloncini puoi tenere al massimo ${MAX_PHOTOS_PER_SHORTS} foto.`
+          : `Puoi tenere al massimo ${MAX_PHOTOS_PER_JERSEY} foto.`;
+      }
+
+      const photoLabel = document.getElementById("photoLabel");
+      const fileLabel = document.getElementById("fileLabel");
+      if (selectedType === "pantaloncini") {
+        photoLabel.textContent = `Foto pantaloncini (massimo ${MAX_PHOTOS_PER_SHORTS})`;
+        fileLabel.textContent = `Carica foto pantaloncini dal dispositivo (fino a ${MAX_PHOTOS_PER_SHORTS} in totale)`;
+      } else {
+        photoLabel.textContent = `Foto maglia (massimo ${MAX_PHOTOS_PER_JERSEY})`;
+        fileLabel.textContent = `Carica foto dal dispositivo (fino a ${MAX_PHOTOS_PER_JERSEY} in totale)`;
+      }
+
+      renderDraftPhotos();
+    }
+
+    function renderDraftPhotos() {
+      const selectedType = document.getElementById("newItemType").value;
+      const maxAllowed = getMaxPhotosForType(selectedType);
+      const grid = document.getElementById("photoPreviewGrid");
+      const label = document.getElementById("fileLabel");
+      const noun = selectedType === "pantaloncini" ? "pantaloncini" : "pezzo";
+      label.textContent = `Foto ${noun} selezionate: ${draftPhotos.length} / ${maxAllowed}`;
+
+      grid.innerHTML = draftPhotos.map((item, index) => `
+        <div class="photo-preview-item">
+          <img src="${escapeHtml(item.preview)}" alt="Anteprima foto ${index + 1}" />
+          <button type="button" class="photo-remove-btn" title="Rimuovi foto" onclick="removeDraftPhoto(${index})">×</button>
+        </div>
+      `).join("");
+    }
+
+    window.removeDraftPhoto = function(index) {
+      const removed = draftPhotos.splice(index, 1)[0];
+      if (removed && removed.type === "file" && removed.preview.startsWith("blob:")) {
+        URL.revokeObjectURL(removed.preview);
+      }
+      document.getElementById("photoLimitError").textContent = "";
+      renderDraftPhotos();
+    };
+
+    function addUrlToDraft(url) {
+      const selectedType = document.getElementById("newItemType").value;
+      const maxAllowed = getMaxPhotosForType(selectedType);
+      const errEl = document.getElementById("photoLimitError");
+      if (!url) return false;
+      if (draftPhotos.length >= maxAllowed) {
+        errEl.textContent = selectedType === "pantaloncini"
+          ? `Per i pantaloncini puoi inserire al massimo ${MAX_PHOTOS_PER_SHORTS} foto.`
+          : `Puoi inserire al massimo ${MAX_PHOTOS_PER_JERSEY} foto.`;
+        return false;
+      }
+      draftPhotos.push({ type: "url", preview: url });
+      errEl.textContent = "";
+      renderDraftPhotos();
+      return true;
+    }
+
+    function handlePrivateTrigger() {
+      if (isPrivateUnlocked) {
+        document.getElementById("photoLimitError").textContent = "";
+        syncFormTypeUI();
+        renderDeleteList();
+        renderStatsAndHeroBg();
+        switchAdminTab("addPanel");
+        openModal("addModal");
+      } else {
+        document.getElementById("loginError").textContent = "";
+        openModal("loginModal");
+      }
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function syncDetailIndicator(index) {
+      const total = activeDetailPhotos.length;
+      activeDetailIndex = Math.max(0, Math.min(index, Math.max(0, total - 1)));
+      const counterEl = document.getElementById("detailPhotoCounter");
+      const prevBtn = document.getElementById("prevSlideBtn");
+      const nextBtn = document.getElementById("nextSlideBtn");
+
+      if (total > 1) {
+        counterEl.textContent = `${activeDetailIndex + 1}/${total}`;
+        counterEl.style.display = "inline-block";
+        prevBtn.classList.add("visible");
+        nextBtn.classList.add("visible");
+      } else {
+        counterEl.style.display = "none";
+        prevBtn.classList.remove("visible");
+        nextBtn.classList.remove("visible");
+      }
+
+      document.querySelectorAll("#detailThumbs .detail-thumb-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === activeDetailIndex);
+      });
+    }
+
+    window.selectDetailPhoto = function(photoIndex) {
+      const carousel = document.getElementById("detailCarousel");
+      const total = activeDetailPhotos.length;
+      if (!total) return;
+      const targetIndex = Math.max(0, Math.min(photoIndex, total - 1));
+      carousel.scrollTo({
+        left: targetIndex * carousel.clientWidth,
+        behavior: "smooth"
+      });
+      syncDetailIndicator(targetIndex);
+    };
+
+    document.getElementById("prevSlideBtn").addEventListener("click", () => {
+      const total = activeDetailPhotos.length;
+      if (total > 1) {
+        const nextIdx = (activeDetailIndex - 1 + total) % total;
+        selectDetailPhoto(nextIdx);
+      }
+    });
+
+    document.getElementById("nextSlideBtn").addEventListener("click", () => {
+      const total = activeDetailPhotos.length;
+      if (total > 1) {
+        const nextIdx = (activeDetailIndex + 1) % total;
+        selectDetailPhoto(nextIdx);
+      }
+    });
+
+    document.getElementById("detailCarousel").addEventListener("scroll", () => {
+      const carousel = document.getElementById("detailCarousel");
+      if (!carousel.clientWidth || !activeDetailPhotos.length) return;
+      const idx = Math.round(carousel.scrollLeft / carousel.clientWidth);
+      if (idx !== activeDetailIndex && idx >= 0 && idx < activeDetailPhotos.length) {
+        syncDetailIndicator(idx);
+      }
+    });
+
+    window.openDetail = function(id) {
+      const item = jerseys.find((j) => j.id === id);
+      if (!item) return;
+      activeDetailPhotos = item.images.slice();
+      activeDetailIndex = 0;
+
+      const typeLabel = item.type === "pantaloncini" ? "Pantaloncini" : "Maglia";
+      document.getElementById("detailCode").textContent = `${item.id} · ${typeLabel.toUpperCase()}`;
+      document.getElementById("detailTitle").textContent = `${item.team} (${item.season})`;
+
+      const carousel = document.getElementById("detailCarousel");
+      if (activeDetailPhotos.length > 0) {
+        carousel.innerHTML = activeDetailPhotos.map((src, idx) => `
+          <div class="detail-slide">
+            <img src="${escapeHtml(src)}" alt="${escapeHtml(item.team)} foto ${idx + 1}" class="detail-img" />
+          </div>
+        `).join("");
+      } else {
+        carousel.innerHTML = `
+          <div class="detail-slide">
+            <div class="empty-photo-placeholder">Nessuna foto caricata per questo pezzo</div>
+          </div>
+        `;
+      }
+      carousel.scrollLeft = 0;
+
+      const thumbsEl = document.getElementById("detailThumbs");
+      if (activeDetailPhotos.length > 1) {
+        thumbsEl.innerHTML = activeDetailPhotos.map((src, idx) => `
+          <button type="button" class="detail-thumb-btn ${idx === 0 ? "active" : ""}" onclick="selectDetailPhoto(${idx})">
+            <img src="${escapeHtml(src)}" alt="Foto ${idx + 1}" />
+          </button>
+        `).join("");
+      } else {
+        thumbsEl.innerHTML = "";
+      }
+
+      syncDetailIndicator(0);
+
+      const metaLines = [
+        `<div>Tipologia: ${typeLabel}</div>`,
+        `<div>Squadra: ${escapeHtml(item.team)}</div>`,
+        `<div>Stagione: ${escapeHtml(item.season)}</div>`
+      ];
+      if (item.league) {
+        metaLines.push(`<div>Campionato: ${escapeHtml(item.league)}</div>`);
+      }
+      document.getElementById("detailMeta").innerHTML = metaLines.join("");
+      openModal("detailModal");
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Eventi UI
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+
+    document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchAdminTab(btn.dataset.adminTab));
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    document.getElementById("newItemType").addEventListener("change", syncFormTypeUI);
+
+    document.getElementById("openLoginBtn").addEventListener("click", handlePrivateTrigger);
+    document.getElementById("curatorActionBtn").addEventListener("click", handlePrivateTrigger);
+    document.getElementById("footerPrivateBtn").addEventListener("click", handlePrivateTrigger);
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      isPrivateUnlocked = false;
+      updatePrivateUI();
+    });
+
+    // Accesso privato con sola password
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const enteredPassword = document.getElementById("loginPassword").value;
+      const errorEl = document.getElementById("loginError");
+
+      if (enteredPassword !== ACCESSO_PASSWORD) {
+        errorEl.textContent = "Password non corretta.";
+        return;
+      }
+
+      errorEl.textContent = "";
+      isPrivateUnlocked = true;
+      updatePrivateUI();
+      closeModal("loginModal");
+      draftPhotos = [];
+      document.getElementById("photoLimitError").textContent = "";
+      syncFormTypeUI();
+      renderDeleteList();
+      renderStatsAndHeroBg();
+      switchAdminTab("addPanel");
+      openModal("addModal");
+      e.target.reset();
+    });
+
+    // Cambio foto principale (Cloudinary + salvataggio locale)
+    document.getElementById("heroFileInput").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !isPrivateUnlocked) return;
+
+      const statusEl = document.getElementById("heroUploadStatus");
+      statusEl.textContent = "Caricamento foto principale su Cloudinary...";
+
+      try {
+        const uploadedUrl = await uploadToCloudinary(file);
+        saveFixedHero(uploadedUrl);
+        statusEl.textContent = "Foto principale aggiornata!";
+      } catch (err) {
+        statusEl.textContent = "Errore caricamento: " + err.message;
+      }
+      e.target.value = "";
+    });
+
+    document.getElementById("resetHeroBtn").addEventListener("click", () => {
+      if (!isPrivateUnlocked) return;
+      saveFixedHero(DEFAULT_FIXED_HERO);
+      document.getElementById("heroUploadStatus").textContent = "Foto principale ripristinata.";
+    });
+
+    // Selezione file foto (max 4 per maglia, max 2 per pantaloncini)
+    document.getElementById("fileInput").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      const selectedType = document.getElementById("newItemType").value;
+      const maxAllowed = getMaxPhotosForType(selectedType);
+      const remainingSlots = maxAllowed - draftPhotos.length;
+
+      if (remainingSlots <= 0) {
+        document.getElementById("photoLimitError").textContent =
+          `Hai già raggiunto il limite di ${maxAllowed} foto.`;
+        e.target.value = "";
+        return;
+      }
+
+      const toProcess = files.slice(0, remainingSlots);
+      if (files.length > remainingSlots) {
+        document.getElementById("photoLimitError").textContent =
+          `Puoi aggiungere solo ${remainingSlots} ${remainingSlots === 1 ? "altra foto" : "altre foto"} (massimo ${maxAllowed}).`;
+      } else {
+        document.getElementById("photoLimitError").textContent = "";
+      }
+
+      toProcess.forEach((file) => {
+        draftPhotos.push({
+          type: "file",
+          file,
+          preview: URL.createObjectURL(file)
+        });
+      });
+
+      renderDraftPhotos();
+      e.target.value = "";
+    });
+
+    document.getElementById("addUrlPhotoBtn").addEventListener("click", () => {
+      const urlInput = document.getElementById("newImageUrl");
+      const url = urlInput.value.trim();
+      if (!url) return;
+      if (addUrlToDraft(url)) {
+        urlInput.value = "";
+      }
+    });
+
+    // Salvataggio nuovo pezzo (Maglia o Pantaloncini) su Cloudinary + archivio
+    document.getElementById("addJerseyForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isPrivateUnlocked) return;
+
+      const type = document.getElementById("newItemType").value === "pantaloncini" ? "pantaloncini" : "maglia";
+      const maxAllowed = getMaxPhotosForType(type);
+      const team = document.getElementById("newTeam").value.trim();
+      const season = document.getElementById("newSeason").value.trim();
+      const league = document.getElementById("newLeague").value.trim() || "Archivio";
+      const urlInput = document.getElementById("newImageUrl").value.trim();
+      const saveBtn = document.getElementById("saveJerseyBtn");
+      const errEl = document.getElementById("photoLimitError");
+
+      if (urlInput) {
+        addUrlToDraft(urlInput);
+      }
+
+      const itemsToProcess = draftPhotos.slice(0, maxAllowed);
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Caricamento foto e salvataggio...";
+      errEl.textContent = "";
+
+      try {
+        const finalImageUrls = [];
+        for (let i = 0; i < itemsToProcess.length; i++) {
+          const item = itemsToProcess[i];
+          if (item.type === "file") {
+            saveBtn.textContent = `Caricamento foto ${i + 1} di ${itemsToProcess.length}...`;
+            const uploadedUrl = await uploadToCloudinary(item.file);
+            finalImageUrls.push(uploadedUrl);
+          } else {
+            finalImageUrls.push(item.preview);
+          }
+        }
+
+        const randomCode = `GC-${Math.floor(1000 + Math.random() * 9000)}`;
+        jerseys.unshift({
+          id: randomCode,
+          type,
+          team,
+          season,
+          league,
+          images: finalImageUrls
+        });
+
+        saveJerseys();
+        renderStatsAndHeroBg();
+        renderGrid();
+        renderDeleteList();
+
+        itemsToProcess.forEach((item) => {
+          if (item.type === "file" && item.preview.startsWith("blob:")) {
+            URL.revokeObjectURL(item.preview);
+          }
+        });
+
+        e.target.reset();
+        draftPhotos = [];
+        errEl.textContent = "";
+        syncFormTypeUI();
+        closeModal("addModal");
+      } catch (err) {
+        errEl.textContent = "Errore durante il salvataggio: " + err.message;
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Salva nell'archivio";
+      }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderGrid);
+
+    // Inizializzazione
+    syncFormTypeUI();
+    renderStatsAndHeroBg();
+    renderGrid();
+    updatePrivateUI();
+  </script>
+</body>
+</html>
