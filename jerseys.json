@@ -2,6 +2,19 @@
   "heroImage": "https://res.cloudinary.com/tixjvwvm/image/upload/v1796658914/q7ypslypjhk9u6wiwsq1.jpg",
   "jerseys": [
     {
+      "id": "GC-5673",
+      "type": "maglia",
+      "team": "Reggiana",
+      "season": "2023/24",
+      "league": "Serie B",
+      "images": [
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982154/zmybzin1fizdj20vbtyl.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982156/mvei8f7vi5agfpnnoj6c.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982162/mrvbhypnyyuwsyl2uubz.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982169/yferpx1m52b117gkwfxa.jpg"
+      ]
+    },
+    {
       "id": "GC-9806",
       "type": "maglia",
       "team": "Alcione Milano",
