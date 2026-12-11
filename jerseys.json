@@ -2,6 +2,19 @@
   "heroImage": "https://res.cloudinary.com/tixjvwvm/image/upload/v1796658914/q7ypslypjhk9u6wiwsq1.jpg",
   "jerseys": [
     {
+      "id": "GC-1782",
+      "type": "maglia",
+      "team": "AZ Picerno",
+      "season": "2024/25",
+      "league": "Serie C",
+      "images": [
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982956/tdteny4kxsa3dhisxdvf.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982957/gar4a7jpzyrdb0zb1364.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982959/a4oi68nchjnikrld70oh.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982962/z2aq7wwnwavgtwykosds.jpg"
+      ]
+    },
+    {
       "id": "GC-9658",
       "type": "maglia",
       "team": "Sampdoria",
