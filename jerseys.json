@@ -2,6 +2,19 @@
   "heroImage": "https://res.cloudinary.com/tixjvwvm/image/upload/v1796658914/q7ypslypjhk9u6wiwsq1.jpg",
   "jerseys": [
     {
+      "id": "GC-6066",
+      "type": "maglia",
+      "team": "Sorrento",
+      "season": "2025/26",
+      "league": "Serie C",
+      "images": [
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982394/zdgmwgw5bvdir0b9eaeq.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982401/k15j4gmj1ffvbuugxx44.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982408/g5alerz19airjwxvhwce.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982417/uby3xeuzdiannszgheb5.jpg"
+      ]
+    },
+    {
       "id": "GC-7280",
       "type": "maglia",
       "team": "Giana Erminio",
