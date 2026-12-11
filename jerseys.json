@@ -2,6 +2,18 @@
   "heroImage": "https://res.cloudinary.com/tixjvwvm/image/upload/v1796658914/q7ypslypjhk9u6wiwsq1.jpg",
   "jerseys": [
     {
+      "id": "GC-4639",
+      "type": "maglia",
+      "team": "Carpi",
+      "season": "2024/25",
+      "league": "Serie C",
+      "images": [
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1797021500/rofsf2do0ijirvtnx3zj.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1797021504/dzfe5yrgfqynye1jtgrn.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1797021514/gilcoeyzul4u9hlzsyss.jpg"
+      ]
+    },
+    {
       "id": "GC-5831",
       "type": "maglia",
       "team": "Ravenna",
