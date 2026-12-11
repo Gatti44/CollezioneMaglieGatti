@@ -2,6 +2,17 @@
   "heroImage": "https://res.cloudinary.com/tixjvwvm/image/upload/v1796658914/q7ypslypjhk9u6wiwsq1.jpg",
   "jerseys": [
     {
+      "id": "GC-5831",
+      "type": "maglia",
+      "team": "Ravenna",
+      "season": "2026/27",
+      "league": "Serie C",
+      "images": [
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1797021424/yjpamvumvpcfgfoixvco.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1797021426/gmskx4iz6hxpt4ovhcgg.jpg"
+      ]
+    },
+    {
       "id": "GC-8928",
       "type": "maglia",
       "team": "Sorrento",
