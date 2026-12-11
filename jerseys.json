@@ -2,6 +2,18 @@
   "heroImage": "https://res.cloudinary.com/tixjvwvm/image/upload/v1796658914/q7ypslypjhk9u6wiwsq1.jpg",
   "jerseys": [
     {
+      "id": "GC-9826",
+      "type": "maglia",
+      "team": "Cagliari",
+      "season": "2025/26",
+      "league": "Serie A",
+      "images": [
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796983052/khdenvjsf4mocktlryrg.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796983060/mlz78w9jcxx7glvj330b.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796983063/meu7onenorpahhonfkub.jpg"
+      ]
+    },
+    {
       "id": "GC-1782",
       "type": "maglia",
       "team": "AZ Picerno",
