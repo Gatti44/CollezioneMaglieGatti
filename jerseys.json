@@ -1,4 +1,18 @@
 {
   "heroImage": "https://res.cloudinary.com/tixjvwvm/image/upload/v1796658914/q7ypslypjhk9u6wiwsq1.jpg",
-  "jerseys": []
+  "jerseys": [
+    {
+      "id": "GC-3767",
+      "type": "maglia",
+      "team": "Caldiero Terme",
+      "season": "2024/25",
+      "league": "Serie C",
+      "images": [
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796981892/y8yhhk4rwmlqitha8jkc.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796981894/we26xvj6ksgaubbhgfe3.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796981898/ntjpsizeslbhdeohibdv.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796981902/strjv3ndqiob5rf7skbq.jpg"
+      ]
+    }
+  ]
 }
