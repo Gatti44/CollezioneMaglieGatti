@@ -2,6 +2,19 @@
   "heroImage": "https://res.cloudinary.com/tixjvwvm/image/upload/v1796658914/q7ypslypjhk9u6wiwsq1.jpg",
   "jerseys": [
     {
+      "id": "GC-9658",
+      "type": "maglia",
+      "team": "Sampdoria",
+      "season": "2023/24",
+      "league": "Serie B",
+      "images": [
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982653/syy0l1masjnonkzdepey.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982659/vfc4gsim5c3ochj8itvk.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982666/tmeqomnawcajhe2cozc5.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982673/qo1fq7xuymaclcg9capc.jpg"
+      ]
+    },
+    {
       "id": "GC-6066",
       "type": "maglia",
       "team": "Sorrento",
