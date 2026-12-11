@@ -2,6 +2,17 @@
   "heroImage": "https://res.cloudinary.com/tixjvwvm/image/upload/v1796658914/q7ypslypjhk9u6wiwsq1.jpg",
   "jerseys": [
     {
+      "id": "GC-8928",
+      "type": "maglia",
+      "team": "Sorrento",
+      "season": "2025/26",
+      "league": "Serie C",
+      "images": [
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1797021389/dq9mfkdgyenm7gsdxw6z.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1797021391/eqh8eqapqkhaoudp4fb9.jpg"
+      ]
+    },
+    {
       "id": "GC-9826",
       "type": "maglia",
       "team": "Cagliari",
