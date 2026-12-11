@@ -1,13 +1,4 @@
 {
   "heroImage": "https://res.cloudinary.com/tixjvwvm/image/upload/v1796658914/q7ypslypjhk9u6wiwsq1.jpg",
-  "jerseys": [
-    {
-      "id": "GC-5112",
-      "type": "maglia",
-      "team": "Inghilterra",
-      "season": "1992",
-      "league": "Nazionale",
-      "images": []
-    }
-  ]
+  "jerseys": []
 }
