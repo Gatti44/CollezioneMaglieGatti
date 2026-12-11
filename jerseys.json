@@ -2,14 +2,6 @@
   "heroImage": "https://res.cloudinary.com/tixjvwvm/image/upload/v1796658914/q7ypslypjhk9u6wiwsq1.jpg",
   "jerseys": [
     {
-      "id": "GC-4120",
-      "type": "maglia",
-      "team": "Manchester United",
-      "season": "2021-22",
-      "league": "Premier League",
-      "images": []
-    },
-    {
       "id": "GC-3353",
       "type": "maglia",
       "team": "FC Barcelona",
