@@ -2,6 +2,18 @@
   "heroImage": "https://res.cloudinary.com/tixjvwvm/image/upload/v1796658914/q7ypslypjhk9u6wiwsq1.jpg",
   "jerseys": [
     {
+      "id": "GC-7280",
+      "type": "maglia",
+      "team": "Giana Erminio",
+      "season": "2024/25",
+      "league": "Serie C",
+      "images": [
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982285/aqwyyayuj1bqvqz7vaxb.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982291/wuvkq9vxobfca9unomps.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982296/yhfnuhfkqy3uvj4ilu8r.jpg"
+      ]
+    },
+    {
       "id": "GC-5673",
       "type": "maglia",
       "team": "Reggiana",
