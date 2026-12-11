@@ -2,14 +2,6 @@
   "heroImage": "https://res.cloudinary.com/tixjvwvm/image/upload/v1796658914/q7ypslypjhk9u6wiwsq1.jpg",
   "jerseys": [
     {
-      "id": "GC-3833",
-      "type": "maglia",
-      "team": "Arsenal",
-      "season": "2017-18",
-      "league": "Premier League",
-      "images": []
-    },
-    {
       "id": "GC-6691",
       "type": "maglia",
       "team": "Brasile",
