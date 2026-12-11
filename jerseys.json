@@ -2,6 +2,18 @@
   "heroImage": "https://res.cloudinary.com/tixjvwvm/image/upload/v1796658914/q7ypslypjhk9u6wiwsq1.jpg",
   "jerseys": [
     {
+      "id": "GC-9806",
+      "type": "maglia",
+      "team": "Alcione Milano",
+      "season": "2025/26",
+      "league": "Serie C",
+      "images": [
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982003/stgaoqszkywt5rmdjmyp.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982005/rvhp2ctqoqr66dt29sq8.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1796982007/oudva2r5tyibena4lkfj.jpg"
+      ]
+    },
+    {
       "id": "GC-3767",
       "type": "maglia",
       "team": "Caldiero Terme",
