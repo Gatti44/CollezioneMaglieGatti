@@ -2,6 +2,17 @@
   "heroImage": "https://res.cloudinary.com/tixjvwvm/image/upload/v1796658914/q7ypslypjhk9u6wiwsq1.jpg",
   "jerseys": [
     {
+      "id": "GC-4274",
+      "type": "maglia",
+      "team": "Feralpisalò",
+      "season": "2024/25",
+      "league": "Serie C",
+      "images": [
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1797703130/qp1md1fp7tek2scfjlbu.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1797703131/h3iap8hdiqnd7k5lwslr.jpg"
+      ]
+    },
+    {
       "id": "GC-7411",
       "type": "maglia",
       "team": "Union Brescia",
