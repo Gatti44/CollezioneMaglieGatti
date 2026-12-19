@@ -2,6 +2,19 @@
   "heroImage": "https://res.cloudinary.com/tixjvwvm/image/upload/v1796658914/q7ypslypjhk9u6wiwsq1.jpg",
   "jerseys": [
     {
+      "id": "GC-7411",
+      "type": "maglia",
+      "team": "Union Brescia",
+      "season": "2025/26",
+      "league": "Serie C",
+      "images": [
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1797703063/ib7mogufny6fzlvqivr0.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1797703065/ql42lplbn03kgp9tkmst.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1797703066/zctxpakqiiegpxkccq4f.jpg",
+        "https://res.cloudinary.com/tixjvwvm/image/upload/v1797703068/sbe1lhun5qbmtl7qzgxw.jpg"
+      ]
+    },
+    {
       "id": "GC-4639",
       "type": "maglia",
       "team": "Carpi",
